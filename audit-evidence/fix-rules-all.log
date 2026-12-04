@@ -1,0 +1,480 @@
+TAP version 13
+# [2026-12-02T15:23:20.971Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674db6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L500:24 for 'update' @ L500, false for 'update' @ L500
+# [2026-12-02T15:23:20.978Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674db7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:20.985Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674db8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:21.019Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674db9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:21.026Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674dba error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L287:24 for 'delete' @ L287, false for 'delete' @ L287
+# [2026-12-02T15:23:21.063Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674dbc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:21.086Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674dbd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# Subtest: SRS-020: only owning Aslab can manage their classes and laboratories with valid policy bounds
+ok 1 - SRS-020: only owning Aslab can manage their classes and laboratories with valid policy bounds
+  ---
+  duration_ms: 449.720013
+  type: 'test'
+  ...
+# [2026-12-02T15:23:21.119Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674dbe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L375:24 for 'create' @ L375, false for 'update' @ L397, false for 'create' @ L375
+# [2026-12-02T15:23:21.128Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x76674dbf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L363:24 for 'create' @ L363, evaluation error at L366:24 for 'update' @ L366, false for 'create' @ L363
+# Subtest: SRS-022 & SRS-023: participants, pengampu, and riwayatPindah require owning Aslab and enforce target role
+ok 2 - SRS-022 & SRS-023: participants, pengampu, and riwayatPindah require owning Aslab and enforce target role
+  ---
+  duration_ms: 94.18828
+  type: 'test'
+  ...
+# (node:42556) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: four notification events commit to Firestore and target only class members or the permit owner
+ok 3 - four notification events commit to Firestore and target only class members or the permit owner
+  ---
+  duration_ms: 4069.951942
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.593Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f7e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L54, false for 'update' @ L66
+# Subtest: anonymous cannot read data or self-create an assistant profile
+ok 4 - anonymous cannot read data or self-create an assistant profile
+  ---
+  duration_ms: 28.950842
+  type: 'test'
+  ...
+# Subtest: student reads only their own classes, schedules, sessions, and memberships
+ok 5 - student reads only their own classes, schedules, sessions, and memberships
+  ---
+  duration_ms: 62.781777
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.663Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f80 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:25.671Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f81 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:25.677Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f82 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L335:24 for 'create' @ L335, evaluation error at L339:24 for 'update' @ L339, false for 'create' @ L335
+# [2026-12-02T15:23:25.683Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f83 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# Subtest: student cannot write data, enroll themselves, or promote their role
+ok 6 - student cannot write data, enroll themselves, or promote their role
+  ---
+  duration_ms: 26.851745
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.706Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f84 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L335:24 for 'create' @ L335, evaluation error at L339:24 for 'update' @ L339, false for 'create' @ L335
+# Subtest: labOwner creates valid data; enrollment must update parent counters atomically
+ok 7 - labOwner creates valid data; enrollment must update parent counters atomically
+  ---
+  duration_ms: 38.316364
+  type: 'test'
+  ...
+# Subtest: assistant creates and deletes a scheduled session in atomic writes
+ok 8 - assistant creates and deletes a scheduled session in atomic writes
+  ---
+  duration_ms: 53.438498
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.780Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f87 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:25.788Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f88 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# Subtest: assistant cannot reset counters without writing the linked child
+ok 9 - assistant cannot reset counters without writing the linked child
+  ---
+  duration_ms: 13.657998
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.797Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f89 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, Null value error. for 'update' @ L311
+# [2026-12-02T15:23:25.814Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L418
+# [2026-12-02T15:23:25.833Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L463
+# [2026-12-02T15:23:25.845Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418
+# [2026-12-02T15:23:25.854Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:25.860Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# Subtest: QR check-in validates the code, membership, and one check-in per session
+ok 10 - QR check-in validates the code, membership, and one check-in per session
+  ---
+  duration_ms: 71.299549
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.866Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f8f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L475, false for 'update' @ L475
+# [2026-12-02T15:23:25.872Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f90 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L475:32 for 'create' @ L475, evaluation error at L475:32 for 'update' @ L475, false for 'update' @ L475
+# [2026-12-02T15:23:25.876Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f91 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L475:32 for 'create' @ L475, evaluation error at L475:32 for 'update' @ L475, false for 'update' @ L475
+# [2026-12-02T15:23:25.882Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f92 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L475:32 for 'create' @ L475, evaluation error at L475:32 for 'update' @ L475, false for 'update' @ L475
+# [2026-12-02T15:23:25.924Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f95 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L475, false for 'update' @ L475
+# [2026-12-02T15:23:25.929Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f96 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L482
+# Subtest: push tokens are private to their student owner; assistants cannot get or list tokens (SRS-017)
+ok 11 - push tokens are private to their student owner; assistants cannot get or list tokens (SRS-017)
+  ---
+  duration_ms: 71.673792
+  type: 'test'
+  ...
+# [2026-12-02T15:23:25.999Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f93 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L514
+# [2026-12-02T15:23:26.004Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f98 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L521
+# [2026-12-02T15:23:26.010Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f99 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L521, false for 'update' @ L521
+# [2026-12-02T15:23:26.015Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L514, false for 'update' @ L514
+# [2026-12-02T15:23:26.019Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L514
+# [2026-12-02T15:23:26.023Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L521
+# [2026-12-02T15:23:26.028Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L521
+# Subtest: denda & pembayaran: hanya dibaca pemilik, tidak bisa ditulis dari aplikasi (SRS-027/028)
+ok 12 - denda & pembayaran: hanya dibaca pemilik, tidak bisa ditulis dari aplikasi (SRS-027/028)
+  ---
+  duration_ms: 96.217064
+  type: 'test'
+  ...
+# [2026-12-02T15:23:26.039Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L496, false for 'update' @ L500
+# [2026-12-02T15:23:26.044Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66f9f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'create' @ L496, evaluation error at L500:24 for 'update' @ L500, false for 'create' @ L496
+# [2026-12-02T15:23:26.049Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fa0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'create' @ L496, evaluation error at L500:24 for 'update' @ L500, false for 'create' @ L496
+# [2026-12-02T15:23:26.077Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fa2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L500:24 for 'update' @ L500, false for 'update' @ L500
+# [2026-12-02T15:23:26.100Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fa4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L500:24 for 'update' @ L500, false for 'update' @ L500
+# [2026-12-02T15:23:26.105Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fa5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L504:24 for 'delete' @ L504, false for 'delete' @ L504
+# [2026-12-02T15:23:26.110Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fa6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L504:24 for 'delete' @ L504, false for 'delete' @ L504
+# Subtest: laboratories: public centers remain readable, coordinate writes await ownership integration
+ok 13 - laboratories: public centers remain readable, coordinate writes await ownership integration
+  ---
+  duration_ms: 101.375952
+  type: 'test'
+  ...
+# Subtest: assistant can create and edit schedule with labId; schedules without labId remain valid
+ok 14 - assistant can create and edit schedule with labId; schedules without labId remain valid
+  ---
+  duration_ms: 50.409522
+  type: 'test'
+  ...
+# [2026-12-02T15:23:26.261Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L463
+# [2026-12-02T15:23:26.274Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L463
+# [2026-12-02T15:23:26.281Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L463
+# [2026-12-02T15:23:26.287Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, Null value error. for 'create' @ L463
+# [2026-12-02T15:23:26.292Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L418:24 for 'create' @ L418, Null value error. for 'create' @ L418
+# [2026-12-02T15:23:26.298Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, false for 'create' @ L463
+# [2026-12-02T15:23:26.320Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fb9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L463
+# [2026-12-02T15:23:26.436Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fc4 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:26.441Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fc5 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:26.466Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fcc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418
+# Subtest: qr: real saveAttendance persists inside, rejects outside/closed/duplicate without new records
+ok 15 - qr: real saveAttendance persists inside, rejects outside/closed/duplicate without new records
+  ---
+  duration_ms: 293.870794
+  type: 'test'
+  ...
+# [2026-12-02T15:23:26.551Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fd5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L418
+# [2026-12-02T15:23:26.566Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fd6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L418
+# [2026-12-02T15:23:26.574Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fd7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L418
+# [2026-12-02T15:23:26.582Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fd8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, Null value error. for 'create' @ L463
+# [2026-12-02T15:23:26.588Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fd9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L418:24 for 'create' @ L418, Null value error. for 'create' @ L418
+# [2026-12-02T15:23:26.594Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fda error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, false for 'create' @ L463
+# [2026-12-02T15:23:26.610Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fdd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418, false for 'create' @ L418
+# [2026-12-02T15:23:26.722Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fe8 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:26.726Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66fe9 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:26.756Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x6fa66ff0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L463:24 for 'create' @ L463, evaluation error at L418:24 for 'create' @ L418
+# Subtest: manual: real saveAttendance persists inside, rejects outside/closed/duplicate without new records
+ok 16 - manual: real saveAttendance persists inside, rejects outside/closed/duplicate without new records
+  ---
+  duration_ms: 289.942101
+  type: 'test'
+  ...
+# [2026-12-02T15:23:27.597Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c68 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:23:27.620Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c69 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:23:27.648Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c6a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:23:27.655Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c6b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:23:27.691Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c6d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:27.728Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c70 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:27.755Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c72 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:27.775Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c73 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L283
+# [2026-12-02T15:23:27.783Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075c74 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# Subtest: owner changes fine after schedule exists; location synchronization is restricted; other accounts cannot edit
+ok 17 - owner changes fine after schedule exists; location synchronization is restricted; other accounts cannot edit
+  ---
+  duration_ms: 778.704046
+  type: 'test'
+  ...
+# [2026-12-02T15:23:28.167Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075ca0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L298:26 for 'delete' @ L298, false for 'delete' @ L298
+# [2026-12-02T15:23:28.174Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075ca1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L287:24 for 'delete' @ L287, false for 'delete' @ L287
+# [2026-12-02T15:23:28.369Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075cbe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L298:26 for 'delete' @ L298, false for 'delete' @ L298
+# [2026-12-02T15:23:28.375Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5e075cbf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L287:24 for 'delete' @ L287, false for 'delete' @ L287
+# Subtest: owner can clean empty schedules, but participants and open/saved sessions still block Lab deletion
+ok 18 - owner can clean empty schedules, but participants and open/saved sessions still block Lab deletion
+  ---
+  duration_ms: 642.739502
+  type: 'test'
+  ...
+# [2026-12-02T15:23:28.852Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b472c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# [2026-12-02T15:23:28.903Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b472f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# [2026-12-02T15:23:28.945Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4732 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# [2026-12-02T15:23:28.967Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4733 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# [2026-12-02T15:23:28.990Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4734 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# [2026-12-02T15:23:29.011Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4735 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# Subtest: staff signup requires BOTH matching email and role; legacy whitelist cannot grant access
+ok 19 - staff signup requires BOTH matching email and role; legacy whitelist cannot grant access
+  ---
+  duration_ms: 471.107164
+  type: 'test'
+  ...
+# [2026-12-02T15:23:29.050Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4737 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.055Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4738 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.060Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4739 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L79, false for 'update' @ L79
+# [2026-12-02T15:23:29.079Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.085Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.088Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L79, false for 'update' @ L79
+# [2026-12-02T15:23:29.110Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.115Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4740 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L66:24 for 'update' @ L66, false for 'update' @ L66
+# [2026-12-02T15:23:29.119Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4741 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L79, false for 'update' @ L79
+# Subtest: self role changes and whitelist edits are denied for all roles
+ok 20 - self role changes and whitelist edits are denied for all roles
+  ---
+  duration_ms: 94.456395
+  type: 'test'
+  ...
+# [2026-12-02T15:23:29.132Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L279:24 for 'create' @ L279, evaluation error at L283:24 for 'update' @ L283, false for 'create' @ L279
+# [2026-12-02T15:23:29.136Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b473e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L279:24 for 'create' @ L279, evaluation error at L283:24 for 'update' @ L283, false for 'create' @ L279
+# [2026-12-02T15:23:29.140Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4742 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L279:24 for 'create' @ L279, evaluation error at L283:24 for 'update' @ L283, false for 'create' @ L279
+# [2026-12-02T15:23:29.154Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4743 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L279:24 for 'create' @ L279, evaluation error at L283:24 for 'update' @ L283, false for 'create' @ L279
+# [2026-12-02T15:23:29.177Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4745 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:29.183Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4746 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# Subtest: class ownership is immutable and isolates Aslab accounts; Asprak/legacy/Praktikan cannot create labs
+ok 21 - class ownership is immutable and isolates Aslab accounts; Asprak/legacy/Praktikan cannot create labs
+  ---
+  duration_ms: 108.073189
+  type: 'test'
+  ...
+# [2026-12-02T15:23:29.240Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b474b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L363:24 for 'create' @ L363, evaluation error at L366:24 for 'update' @ L366, false for 'create' @ L363
+# [2026-12-02T15:23:29.244Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b474c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L363:24 for 'create' @ L363, evaluation error at L366:24 for 'update' @ L366, false for 'create' @ L363
+# [2026-12-02T15:23:29.252Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b474d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L363:24 for 'create' @ L363, evaluation error at L366:24 for 'update' @ L366, false for 'create' @ L363
+# [2026-12-02T15:23:29.281Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b474f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L366:24 for 'update' @ L366, false for 'update' @ L366
+# [2026-12-02T15:23:29.286Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4750 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L369:24 for 'delete' @ L369, false for 'delete' @ L369
+# Subtest: only class owner assigns Asprak; assignments grant and revoke scoped access
+ok 22 - only class owner assigns Asprak; assignments grant and revoke scoped access
+  ---
+  duration_ms: 66.598907
+  type: 'test'
+  ...
+# [2026-12-02T15:23:29.307Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4751 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:29.313Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4753 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:29.319Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4754 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:29.326Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4755 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# Subtest: operational writes are assigned Asprak only; recap remains scoped and raw coordinates/tokens private
+ok 23 - operational writes are assigned Asprak only; recap remains scoped and raw coordinates/tokens private
+  ---
+  duration_ms: 79.618089
+  type: 'test'
+  ...
+# (node:42606) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Admin SDK migration dry-run and repeat apply preserve UID, old records and valid push access
+ok 24 - Admin SDK migration dry-run and repeat apply preserve UID, old records and valid push access
+  ---
+  duration_ms: 6892.919419
+  type: 'test'
+  ...
+# [2026-12-02T15:23:36.295Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x324b4756 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L54:24 for 'create' @ L54, evaluation error at L66:24 for 'update' @ L66, false for 'create' @ L54
+# Subtest: staff email ownership is mandatory for signup and migrated account access; same UID resumes after verification
+ok 25 - staff email ownership is mandatory for signup and migrated account access; same UID resumes after verification
+  ---
+  duration_ms: 116.494939
+  type: 'test'
+  ...
+# Subtest: assigned Asprak manages existing sessions and schedules via production repository; open/close reaches student in real time
+ok 26 - assigned Asprak manages existing sessions and schedules via production repository; open/close reaches student in real time
+  ---
+  duration_ms: 466.85019
+  type: 'test'
+  ...
+# [2026-12-02T15:23:37.156Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c90e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:37.176Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c90f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L311:26 for 'update' @ L311, false for 'update' @ L311
+# [2026-12-02T15:23:37.184Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c910 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:23:37.188Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c911 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L342:24 for 'delete' @ L342, false for 'delete' @ L342
+# [2026-12-02T15:23:37.194Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c912 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L363:24 for 'create' @ L363, evaluation error at L366:24 for 'update' @ L366, false for 'create' @ L363
+# [2026-12-02T15:23:37.200Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x5c72c913 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'create' @ L496, evaluation error at L500:24 for 'update' @ L500, false for 'create' @ L496
+# Subtest: cross-Lab reads, unassigned writes, Lab configuration and participant distribution are denied
+ok 27 - cross-Lab reads, unassigned writes, Lab configuration and participant distribution are denied
+  ---
+  duration_ms: 90.097907
+  type: 'test'
+  ...
+# Subtest: permission decision stays separate from attendance; revoked assignment loses recap/session/permission access
+ok 28 - permission decision stays separate from attendance; revoked assignment loses recap/session/permission access
+  ---
+  duration_ms: 42.695664
+  type: 'test'
+  ...
+# (node:42802) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact deadline is on time; +1ms creates one invoice and freezes amount/classification across retries and config changes
+ok 29 - exact deadline is on time; +1ms creates one invoice and freezes amount/classification across retries and config changes
+  ---
+  duration_ms: 6819.872681
+  type: 'test'
+  ...
+# Subtest: all permission/attendance event orders, repeated and concurrent deliveries converge to waived; permission never creates attendance
+ok 30 - all permission/attendance event orders, repeated and concurrent deliveries converge to waived; permission never creates attendance
+  ---
+  duration_ms: 2883.885909
+  type: 'test'
+  ...
+# Subtest: waiver tombstone preserves exemption even if permission record later disappears; paid invoices remain attendance-independent
+ok 31 - waiver tombstone preserves exemption even if permission record later disappears; paid invoices remain attendance-independent
+  ---
+  duration_ms: 18.999825
+  type: 'test'
+  ...
+# [2026-12-02T15:23:47.626Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb7d error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:47.631Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb7e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L463
+# [2026-12-02T15:23:47.637Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb7f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L514
+# [2026-12-02T15:23:47.641Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb80 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L514
+# [2026-12-02T15:23:47.646Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb81 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L467, false for 'update' @ L467
+# [2026-12-02T15:23:47.659Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb82 error. Code: 7 Message: 7 PERMISSION_DENIED: No matching allow statements
+# [2026-12-02T15:23:47.663Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb83 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L463
+# [2026-12-02T15:23:47.667Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb84 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L514
+# [2026-12-02T15:23:47.672Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb85 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L514
+# [2026-12-02T15:23:47.677Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x2865fb86 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L467, false for 'update' @ L467
+# Subtest: only scoped staff and invoice owner can read; clients cannot forge classification, invoices or waiver
+ok 32 - only scoped staff and invoice owner can read; clients cannot forge classification, invoices or waiver
+  ---
+  duration_ms: 193.916528
+  type: 'test'
+  ...
+# Subtest: missing Lab policy fails atomically and retries after configuration is available
+ok 33 - missing Lab policy fails atomically and retries after configuration is available
+  ---
+  duration_ms: 50.080541
+  type: 'test'
+  ...
+# Subtest: integrated attendance → visible invoice → Snap → signed webhook; late success/failed/pending preserve waiver and attendance
+ok 34 - integrated attendance → visible invoice → Snap → signed webhook; late success/failed/pending preserve waiver and attendance
+  ---
+  duration_ms: 350.35005
+  type: 'test'
+  ...
+# Subtest: authorized exact lookup imports participants/Asprak; mismatched identifiers, foreign Lab, unverified and non-owner callers denied
+ok 35 - authorized exact lookup imports participants/Asprak; mismatched identifiers, foreign Lab, unverified and non-owner callers denied
+  ---
+  duration_ms: 290.880486
+  type: 'test'
+  ...
+# Subtest: Aslab dashboard queries return only owned Labs, roster, finance and transfer history; global/cross-Lab reads denied
+ok 36 - Aslab dashboard queries return only owned Labs, roster, finance and transfer history; global/cross-Lab reads denied
+  ---
+  duration_ms: 355.604876
+  type: 'test'
+  ...
+# [2026-12-02T15:23:48.903Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x844c6393 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L514
+# Subtest: owner listeners receive participant count, session status and fine payment/waiver changes in real time
+ok 37 - owner listeners receive participant count, session status and fine payment/waiver changes in real time
+  ---
+  duration_ms: 48.819559
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28403.167937

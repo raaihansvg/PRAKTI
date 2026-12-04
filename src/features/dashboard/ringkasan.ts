@@ -1,7 +1,7 @@
 import type { Participant, PracticumClass, RiwayatPindah } from '../data-praktikum/models';
 import type { Laboratorium } from '../laboratorium/models';
 import { aktivitasLab } from '../laboratorium/aktivitas';
-import type { Denda } from '../pembayaran/kontrak';
+import { normalisasiStatusDenda, type Denda } from '../pembayaran/kontrak';
 import type { Sesi } from '../../types';
 
 export type PeriodeDashboard = 'hari' | 'minggu' | 'bulan';
@@ -34,7 +34,7 @@ export function ringkasDashboard(input: {
   const sesi = input.sesi.filter(s => !!s.classId && ids.has(s.classId));
   const rentang = rentangPeriode(input.periode,input.sekarang);
   const dalamPeriode = (ms: number) => ms >= rentang.mulai && ms < rentang.selesai;
-  const denda = input.denda.filter(d => ids.has(d.classId) && dalamPeriode(waktuDokumen(d.createdAt) ?? Date.parse(`${d.tanggal}T00:00:00+07:00`)))
+  const denda = input.denda.map(d => ({...d,status:normalisasiStatusDenda(d.status)})).filter(d => ids.has(d.classId) && dalamPeriode(waktuDokumen(d.createdAt) ?? Date.parse(`${d.tanggal}T00:00:00+07:00`)))
     .sort((a,b) => (waktuDokumen(b.createdAt) ?? Date.parse(b.tanggal)) - (waktuDokumen(a.createdAt) ?? Date.parse(a.tanggal)));
   const labs = classes.map(c => {
     const room = input.ruang.find(r => r.id === c.labId);
@@ -55,5 +55,5 @@ export function ringkasDashboard(input: {
   ].filter(k=>dalamPeriode(k.waktu)).sort((a,b)=>b.waktu-a.waktu);
   const jumlah = (status: Denda['status'][]) => denda.filter(d=>status.includes(d.status)).reduce((total,d)=>total+d.nominal,0);
   return { labs, jumlahLab:labs.length, jumlahPraktikan:new Set(peserta.map(p=>p.uid)).size, kegiatan, denda,
-    keuangan:{ belumLunas:jumlah(['belum_dibayar','pending','gagal']), lunas:jumlah(['lunas']), dibebaskan:jumlah(['dibebaskan']) }, rentang };
+    keuangan:{ belumLunas:jumlah(['belum_bayar','pending','gagal']), lunas:jumlah(['lunas']), dibebaskan:jumlah(['dibebaskan']) }, rentang };
 }

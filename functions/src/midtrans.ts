@@ -1,7 +1,7 @@
 /**
  * [SRS-027/SRS-028] Logika Midtrans Snap (Sandbox) di sisi server.
  * Bagian murni (status, signature, keputusan transaksi) dipisah agar bisa diuji tanpa jaringan.
- * Server key hanya ada di Cloud Functions (secret MIDTRANS_SERVER_KEY), tidak pernah di aplikasi.
+ * API Server Key dan Signature Secret Key hanya ada di backend, tidak pernah di aplikasi.
  */
 import { createHash, timingSafeEqual } from 'node:crypto';
 
@@ -57,14 +57,14 @@ export function bacaNotifikasi(body: unknown): NotifikasiMidtrans | null {
   };
 }
 
-/** signature_key = SHA512(order_id + status_code + gross_amount + serverKey), hex. */
-export function hitungSignature(n: Omit<NotifikasiMidtrans, 'signature_key'>, serverKey: string): string {
-  return createHash('sha512').update(n.order_id + n.status_code + n.gross_amount + serverKey).digest('hex');
+/** signature_key uses the merchant Signature Secret Key (separate since 2026-10-28). */
+export function hitungSignature(n: Omit<NotifikasiMidtrans, 'signature_key'>, signatureSecret: string): string {
+  return createHash('sha512').update(n.order_id + n.status_code + n.gross_amount + signatureSecret).digest('hex');
 }
 
-export function verifikasiSignature(n: NotifikasiMidtrans, serverKey: string): boolean {
-  if (!serverKey) return false;
-  const harap = Buffer.from(hitungSignature(n, serverKey), 'utf8');
+export function verifikasiSignature(n: NotifikasiMidtrans, signatureSecret: string): boolean {
+  if (!signatureSecret) return false;
+  const harap = Buffer.from(hitungSignature(n, signatureSecret), 'utf8');
   const terima = Buffer.from(n.signature_key.toLowerCase(), 'utf8');
   return harap.length === terima.length && timingSafeEqual(harap, terima);
 }
@@ -158,10 +158,14 @@ export function buatOrderId(sekarang: number, acak: string): string {
 }
 
 export function bodySnap(p: { orderId: string; nominal: number; sesiNama: string }) {
+  const returnUrl = process.env.PRAKTI_PAYMENT_RETURN_URL || URL_KEMBALI_APLIKASI;
+  if (returnUrl !== URL_KEMBALI_APLIKASI && !/^https?:\/\/(localhost|127\.0\.0\.1|[a-z0-9.-]+)(:\d+)?\/pembayaran$/.test(returnUrl)) {
+    throw new PembayaranError('failed-precondition', 'URL kembali pembayaran belum valid.');
+  }
   return {
     transaction_details: { order_id: p.orderId, gross_amount: p.nominal },
     item_details: [{ id: 'DENDA', price: p.nominal, quantity: 1, name: `Denda terlambat ${p.sesiNama}`.slice(0, 50) }],
-    callbacks: { finish: URL_KEMBALI_APLIKASI },
+    callbacks: { finish: returnUrl },
     expiry: { unit: 'minute', duration: MASA_BERLAKU_MENIT },
   };
 }
@@ -183,10 +187,13 @@ export interface KlienMidtrans {
 }
 
 export function klienMidtrans(serverKey: string, fetchFn: typeof fetch = fetch): KlienMidtrans {
+  const notificationUrl = process.env.MIDTRANS_NOTIFICATION_URL;
+  if (notificationUrl && !/^https:\/\/[a-z0-9.-]+\/midtrans\/callback$/.test(notificationUrl)) throw new Error('Notification URL must be an HTTPS webhook endpoint.');
   const headers = {
     Accept: 'application/json',
     'Content-Type': 'application/json',
     Authorization: `Basic ${Buffer.from(`${serverKey}:`).toString('base64')}`,
+    ...(notificationUrl ? { 'X-Override-Notification': notificationUrl } : {}),
   };
 
   async function panggil(url: string, init: RequestInit) {

@@ -45,7 +45,7 @@ export function PraktikanSessionPanel({ sesi }: { sesi: Sesi }) {
     return (
       <View>
         <Button label="Presensi Sekarang" icon="qr-code-outline" disabled onPress={() => undefined} />
-        <Text style={styles.caption}>Sesi belum dibuka oleh asisten</Text>
+        <Text style={styles.caption}>Sesi belum dibuka oleh Asprak</Text>
       </View>
     );
   }

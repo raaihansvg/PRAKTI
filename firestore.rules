@@ -262,6 +262,17 @@ service cloud.firestore {
             && diff.hasOnly(['status', 'updatedAt']) && !existsAfter(kodePath(kelas, sesi))));
     }
 
+    // Aslab may synchronize only the room chosen in their Lab configuration.
+    // Operational schedule fields and counters remain under assigned Asprak control.
+    function sinkronLokasiJadwal(kelas) {
+      let d = request.resource.data;
+      let labId = getAfter(kelasPath(kelas)).data.labId;
+      return pemilikKelas(kelas)
+        && d.diff(resource.data).affectedKeys().hasOnly(['labId', 'ruangan', 'updatedAt'])
+        && d.labId == labId
+        && d.ruangan == getAfter(/databases/$(database)/documents/laboratories/$(labId)).data.nama;
+    }
+
     match /classes/{kelas} {
       allow get: if bolehBacaKelas(kelas);
       allow list: if isAslab() && resource.data.aslabUid == request.auth.uid;
@@ -282,9 +293,11 @@ service cloud.firestore {
           && !('lastSessionId' in request.resource.data)
           && request.resource.data.createdAt == request.time && request.resource.data.sessionCount == 0
           && jumlahKelasBerubah(kelas, 'scheduleCount', jadwal, 1);
-        allow update: if mengampu(kelas) && existsAfter(kelasPath(kelas))
-          && jadwalValid(request.resource.data) && perubahanJadwalValid(kelas, jadwal);
-        allow delete: if mengampu(kelas) && resource.data.sessionCount == 0
+        allow update: if existsAfter(kelasPath(kelas)) && jadwalValid(request.resource.data)
+          && ((mengampu(kelas) && perubahanJadwalValid(kelas, jadwal)) || sinkronLokasiJadwal(kelas));
+        allow delete: if (mengampu(kelas) || (pemilikKelas(kelas)
+            && get(kelasPath(kelas)).data.participantCount == 0
+            && get(kelasPath(kelas)).data.sessionCount == 0)) && resource.data.sessionCount == 0
           && jumlahKelasBerubah(kelas, 'scheduleCount', jadwal, -1);
       }
 

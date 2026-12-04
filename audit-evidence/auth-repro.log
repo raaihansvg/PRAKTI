@@ -1,0 +1,5 @@
+REPRO A: form login success -> profile listener permission-denied -> UI currentUser=null; Firebase Auth remains signed in
+REPRO B: form login success -> absent cached profile -> UI currentUser=null (metadata is ignored)
+REPRO C: late error callback from previous listener clears new account; simulated callback ordering only
+ADAPTER MOCK ONLY: real useAuthSession + real profile mapper; no real Auth/Firestore/React rendering.
+["masuk:aslab","keluar","ready:true","masuk:aslab","keluar","ready:true","masuk:aslab","ready:true","keluar","ready:true"]

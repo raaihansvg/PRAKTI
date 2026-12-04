@@ -1,0 +1,48 @@
+i  emulators: Starting emulators: auth, functions, firestore
+i  emulators: Detected demo project ID "demo-prakti-integration", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+⚠  emulators: The Emulator UI is not starting because none of the running emulators have a UI component.
+i  functions: Watching "/home/remoniceguy/Documents/prakti/functions" for Cloud Functions...
+✔  functions: Using node@22 from host.
+Serving at port 8623
+
+✔  functions: Loaded functions definitions from source: kirimNotifikasi, buatTransaksi, midtransNotifikasi, notifikasiDendaDibuat, notifikasiPembayaranBerubah, klasifikasiKehadiran, bebaskanDendaIzin, cariAkunImpor.
+✔  functions[us-central1-kirimNotifikasi]: http function initialized (http://127.0.0.1:15001/demo-prakti-integration/us-central1/kirimNotifikasi).
+✔  functions[us-central1-buatTransaksi]: http function initialized (http://127.0.0.1:15001/demo-prakti-integration/us-central1/buatTransaksi).
+✔  functions[us-central1-midtransNotifikasi]: http function initialized (http://127.0.0.1:15001/demo-prakti-integration/us-central1/midtransNotifikasi).
+✔  functions[us-central1-notifikasiDendaDibuat]: firestore function initialized.
+✔  functions[us-central1-notifikasiPembayaranBerubah]: firestore function initialized.
+✔  functions[us-central1-klasifikasiKehadiran]: firestore function initialized.
+✔  functions[us-central1-bebaskanDendaIzin]: firestore function initialized.
+✔  functions[us-central1-cariAkunImpor]: http function initialized (http://127.0.0.1:15001/demo-prakti-integration/us-central1/cariAkunImpor).
+
+[90m┌─────────────────────────────────────────────────────────────┐[39m
+[90m│[39m ✔  All emulators ready! It is now safe to connect your app. [90m│[39m
+[90m└─────────────────────────────────────────────────────────────┘[39m
+
+[90m┌────────────────[39m[90m┬─────────────────┐[39m
+[90m│[39m[33m Emulator       [39m[90m│[39m[33m Host:Port       [39m[90m│[39m
+[90m├────────────────[39m[90m┼─────────────────┤[39m
+[90m│[39m Authentication [90m│[39m 127.0.0.1:19099 [90m│[39m
+[90m├────────────────[39m[90m┼─────────────────┤[39m
+[90m│[39m Functions      [90m│[39m 127.0.0.1:15001 [90m│[39m
+[90m├────────────────[39m[90m┼─────────────────┤[39m
+[90m│[39m Firestore      [90m│[39m 127.0.0.1:18088 [90m│[39m
+[90m└────────────────[39m[90m┴─────────────────┘[39m
+  Emulator Hub host: 127.0.0.1 port: 14400
+  Other reserved ports: 14500, 9150
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+i  functions: Beginning execution of "us-central1-cariAkunImpor"
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+i  functions: Finished "us-central1-cariAkunImpor" in 164.019218ms
+i  functions: Beginning execution of "us-central1-cariAkunImpor"
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+i  functions: Finished "us-central1-cariAkunImpor" in 29.038892ms
+i  functions: Beginning execution of "us-central1-klasifikasiKehadiran"
+i  functions: Finished "us-central1-klasifikasiKehadiran" in 119.572781ms
+i  functions: Beginning execution of "us-central1-notifikasiDendaDibuat"
+i  functions: Finished "us-central1-notifikasiDendaDibuat" in 78.561469ms

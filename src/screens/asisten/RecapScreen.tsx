@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader } from '../../components/AppHeader';
 import { EmptyState } from '../../components/EmptyState';
+import { BottomSheet } from '../../components/BottomSheet';
 import { FilterChips } from '../../components/FilterChips';
 import { ProgressBar } from '../../components/ProgressBar';
 import { barisRekap, LABEL_REKAP, type StatusRekap } from '../../features/asisten/rekap';
@@ -26,6 +27,7 @@ export function RecapScreen({ navigation, route }: Props) {
   const { currentUser, sesi, presensi, pesertaSesi, practicum } = usePrakti();
   const [tab, setTab] = useState<Tab>('tepat_waktu');
   const [pilihan, setPilihan] = useState<string | undefined>(route.params?.sesiId);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const status = useStatusPresensi();
 
   const milik = practicum ? sesi : sesiMilikAsisten(sesi, asisten?.id ?? '');
@@ -55,9 +57,19 @@ export function RecapScreen({ navigation, route }: Props) {
   const total = praktikanList.length;
   const hadir = semua.filter(r => r.status === 'tepat_waktu' || r.status === 'terlambat' || r.status === 'diproses').length;
   const rows = semua.filter(r => r.status === tab);
+  const detail = semua.find(r => r.id === detailId);
 
   return (
     <View style={styles.root}>
+      <BottomSheet visible={!!detail} title="Detail kehadiran" onClose={() => setDetailId(null)}>
+        {detail && <View style={{ gap: spacing.sm }}>
+          <Text style={styles.name}>{detail.nama} · {detail.nim}</Text>
+          <Text>{aktif.praktikum} · {aktif.kelas} · {aktif.tanggal}</Text>
+          <Text>{LABEL_REKAP[detail.status]}</Text>
+          <Text>{detail.waktu ? `Hadir pukul ${formatJamDetik(detail.waktu)}` : 'Belum ada catatan presensi'}</Text>
+          {detail.status === 'terlambat' && <Text>{detail.menitTerlambat} menit melewati toleransi</Text>}
+        </View>}
+      </BottomSheet>
       <AppHeader subtitle="Rekap Kehadiran" onBack={navigation.goBack} />
       {milik.length > 1 ? (
         <FilterChips
@@ -92,13 +104,13 @@ export function RecapScreen({ navigation, route }: Props) {
           />
         }
         renderItem={({ item }) => (
-          <View style={styles.row}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Detail kehadiran ${item.nama}`} onPress={() => setDetailId(item.id)} style={styles.row}>
             <View style={styles.rowText}>
               <Text style={styles.name}>{toTitleCase(item.nama)}</Text>
               <Text style={styles.nim}>{item.nim} · {LABEL_REKAP[item.status]}{item.status === 'terlambat' ? ` · ${item.menitTerlambat} menit` : ''}</Text>
             </View>
             {item.waktu ? <Text style={styles.time}>{formatJamDetik(item.waktu)}</Text> : null}
-          </View>
+          </Pressable>
         )}
       />
     </View>

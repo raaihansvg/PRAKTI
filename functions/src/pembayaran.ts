@@ -8,6 +8,7 @@ import { FieldValue, type Firestore } from 'firebase-admin/firestore';
 
 import {
   MASA_BERLAKU_MENIT,
+  normalisasiStatusDenda,
   idDokumenValid,
   type Denda,
   type Pembayaran,
@@ -45,6 +46,7 @@ export async function buatTransaksi(
   const pesanan = await db.runTransaction(async (tx) => {
     const snap = await tx.get(dendaRef);
     const denda = snap.exists ? ({ ...snap.data(), id: snap.id } as Denda) : undefined;
+    if (denda) denda.status = normalisasiStatusDenda(denda.status);
     const terakhir = denda?.orderIdTerakhir
       ? ((await tx.get(db.doc(`pembayaran/${denda.orderIdTerakhir}`))).data() as Pembayaran | undefined)
       : undefined;
@@ -114,12 +116,12 @@ export interface HasilNotifikasi {
 export async function terimaNotifikasi(
   db: Firestore,
   body: unknown,
-  serverKey: string,
+  signatureSecret: string,
   midtrans: KlienMidtrans,
 ): Promise<HasilNotifikasi> {
   const n = bacaNotifikasi(body);
   if (!n) return { kode: 400, pesan: 'Notifikasi tidak lengkap.' };
-  if (!verifikasiSignature(n, serverKey)) return { kode: 403, pesan: 'Signature tidak valid.' };
+  if (!verifikasiSignature(n, signatureSecret)) return { kode: 403, pesan: 'Signature tidak valid.' };
 
   const pembayaranRef = db.doc(`pembayaran/${n.order_id}`);
   if (!idDokumenValid(n.order_id) || !(await pembayaranRef.get()).exists) {

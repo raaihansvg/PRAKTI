@@ -9,6 +9,45 @@ const midtrans = load(path.resolve(__dirname, '../functions/src/midtrans.ts'));
 const pembayaran = load(path.resolve(__dirname, '../functions/src/pembayaran.ts'), ADAPTERS);
 const KEY = 'SB-Mid-server-TEST';
 
+test('return URL web berasal dari konfigurasi server dan menolak skema tidak aman', () => {
+  const old = process.env.PRAKTI_PAYMENT_RETURN_URL;
+  try {
+    process.env.PRAKTI_PAYMENT_RETURN_URL = 'http://localhost:8081/pembayaran';
+    assert.equal(midtrans.bodySnap({orderId:'QA',nominal:15000,sesiNama:'Demo'}).callbacks.finish, 'http://localhost:8081/pembayaran');
+    process.env.PRAKTI_PAYMENT_RETURN_URL = 'javascript:alert(1)';
+    assert.throws(() => midtrans.bodySnap({orderId:'QA',nominal:15000,sesiNama:'Demo'}), {code:'failed-precondition'});
+  } finally {
+    if (old === undefined) delete process.env.PRAKTI_PAYMENT_RETURN_URL;
+    else process.env.PRAKTI_PAYMENT_RETURN_URL = old;
+  }
+});
+
+test('Snap memakai override webhook HTTPS dari backend, tanpa memasukkan secret ke body', async () => {
+  const old = process.env.MIDTRANS_NOTIFICATION_URL;
+  try {
+    process.env.MIDTRANS_NOTIFICATION_URL = 'https://demo.example.test/midtrans/callback';
+    let call;
+    const client = midtrans.klienMidtrans(KEY, async (url,init) => {
+      call = {url,init};
+      return {ok:true,json:async()=>({token:'demo',redirect_url:'https://app.sandbox.midtrans.com/demo'})};
+    });
+    await client.buatSnap(midtrans.bodySnap({orderId:'QA',nominal:15000,sesiNama:'Demo'}));
+    assert.equal(call.init.headers['X-Override-Notification'], process.env.MIDTRANS_NOTIFICATION_URL);
+    assert.equal(call.init.body.includes(KEY),false);
+    process.env.MIDTRANS_NOTIFICATION_URL = 'http://localhost:19091/midtrans/callback';
+    assert.throws(() => midtrans.klienMidtrans(KEY));
+  } finally {
+    if (old === undefined) delete process.env.MIDTRANS_NOTIFICATION_URL;
+    else process.env.MIDTRANS_NOTIFICATION_URL = old;
+  }
+});
+
+test('tagihan lama belum_dibayar tetap dapat membuat transaksi sesuai kontrak terbaru', async () => {
+  const db = fakeDb({...awal(),'denda/d1':{...DENDA,status:'belum_dibayar'}});
+  const result = await pembayaran.buatTransaksi(db,'u1',{dendaId:'d1'},klien());
+  assert.equal(db.data.get(`pembayaran/${result.orderId}`).status,'pending');
+});
+
 function tandaTangan(n, key = KEY) {
   return crypto.createHash('sha512').update(n.order_id + n.status_code + n.gross_amount + key).digest('hex');
 }
@@ -23,6 +62,17 @@ test('verifikasiSignature menerima signature sah dan menolak yang diubah', () =>
   assert.equal(midtrans.verifikasiSignature({ ...n, signature_key: tandaTangan(n, 'kunci-lain') }, KEY), false);
   assert.equal(midtrans.verifikasiSignature({ ...n, signature_key: 'pendek' }, KEY), false);
   assert.equal(midtrans.verifikasiSignature({ ...n, signature_key: tandaTangan(n) }, ''), false);
+});
+
+test('notification signature uses separate Signature Secret Key, not the API Server Key', async () => {
+  const signatureSecret = 'sandbox-signature-secret-for-test';
+  const {db,orderId} = await siapkanOrder();
+  const notification = {order_id:orderId,status_code:'200',gross_amount:'10000.00'};
+  notification.signature_key = tandaTangan(notification,signatureSecret);
+  assert.equal((await pembayaran.terimaNotifikasi(db,notification,KEY,klien())).kode,403);
+  assert.equal(db.data.get('denda/d1').status,'pending');
+  assert.equal((await pembayaran.terimaNotifikasi(db,notification,signatureSecret,klien({status:{transaction_status:'settlement'}}))).kode,200);
+  assert.equal(db.data.get('denda/d1').status,'lunas');
 });
 
 test('petakanStatus sesuai SRS-028', () => {
@@ -102,7 +152,7 @@ function fakeDb(awal) {
 
 const DENDA = {
   praktikanId: 'u1', classId: 'c1', sessionId: 's1', attendanceId: 'c1~s1~u1',
-  sesiNama: 'Basis Data · Modul 2', tanggal: '2026-11-20', menitTerlambat: 12, nominal: 10000, status: 'belum_dibayar',
+  sesiNama: 'Basis Data · Modul 2', tanggal: '2026-11-20', menitTerlambat: 12, nominal: 10000, status: 'belum_bayar',
 };
 const awal = () => ({ 'users/u1': { role: 'praktikan' }, 'users/u2': { role: 'praktikan' }, 'users/a1': { role: 'asisten' }, 'denda/d1': DENDA });
 
@@ -171,7 +221,7 @@ test('ketukan ulang selama transaksi berlaku memakai tautan yang sama (tidak ada
 test('Snap gagal: pemesanan dibatalkan sehingga praktikan dapat mencoba lagi', async () => {
   const db = fakeDb(awal());
   await assert.rejects(pembayaran.buatTransaksi(db, 'u1', { dendaId: 'd1' }, klien({ gagal: true })), { code: 'unavailable' });
-  assert.equal(db.data.get('denda/d1').status, 'belum_dibayar');
+  assert.equal(db.data.get('denda/d1').status, 'belum_bayar');
   assert.equal(db.data.get('denda/d1').orderIdTerakhir, null);
   assert.equal([...db.data.keys()].filter((k) => k.startsWith('pembayaran/')).length, 0);
 });

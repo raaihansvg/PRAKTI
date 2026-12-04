@@ -1,0 +1,15 @@
+
+> typecheck
+> tsc -p tsconfig.json --noEmit
+
+src/denda-service.ts(10,34): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/denda-service.ts(52,34): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/index.ts(24,39): error TS7006: Parameter 'doc' implicitly has an 'any' type.
+src/index.ts(24,71): error TS7006: Parameter 'uid' implicitly has an 'any' type.
+src/pembayaran.ts(45,50): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/pembayaran.ts(97,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/pembayaran.ts(99,65): error TS18048: 'sekarangDenda' is possibly 'undefined'.
+src/pembayaran.ts(104,15): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/pembayaran.ts(136,34): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/pencarian-akun.ts(17,34): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+src/pencarian-akun.ts(23,40): error TS7006: Parameter 'doc' implicitly has an 'any' type.

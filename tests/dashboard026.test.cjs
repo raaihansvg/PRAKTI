@@ -8,7 +8,7 @@ const peserta=[{classId:'a',uid:'one'},{classId:'a',uid:'two'},{classId:'b',uid:
 const session=(id,classId,status,tanggal='2026-11-30',mulai='08:00')=>({id,classId,status,tanggal,mulai,selesai:'10:00',labId:'room',ruang:'Room',praktikum:classId});
 const sesi=[session('a~open','a','dibuka'),session('a~next','a','belum_dibuka','2026-12-01'),session('b~next','b','belum_dibuka','2026-12-02'),session('foreign~open','foreign','dibuka')];
 const bill=(id,classId,status,nominal,tanggal='2026-11-30')=>({id,classId,status,nominal,tanggal,attendanceId:id});
-const input={uid:'owner',classes,peserta,sesi,ruang:[{id:'room',nama:'Room',lat:-6,lng:107,radiusMeter:50}],pindah:[],denda:[bill('one','a','belum_dibayar',10000),bill('paid','b','lunas',20000),bill('waived','a','dibebaskan',30000),bill('foreign','foreign','lunas',999999),bill('old','a','lunas',40000,'2026-11-29')],periode:'hari',sekarang:now};
+const input={uid:'owner',classes,peserta,sesi,ruang:[{id:'room',nama:'Room',lat:-6,lng:107,radiusMeter:50}],pindah:[],denda:[bill('one','a','belum_bayar',10000),bill('paid','b','lunas',20000),bill('waived','a','dibebaskan',30000),bill('foreign','foreign','lunas',999999),bill('old','a','lunas',40000,'2026-11-29')],periode:'hari',sekarang:now};
 test('owner isolation, unique student counts, logical Labs sharing a room, current/next session and finance buckets',()=>{
  const r=ringkasDashboard(input);
  assert.equal(r.jumlahLab,2);assert.equal(r.jumlahPraktikan,2);assert.deepEqual(r.labs.map(l=>l.jumlahPraktikan),[2,1]);

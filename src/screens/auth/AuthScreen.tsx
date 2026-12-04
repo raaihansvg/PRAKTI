@@ -14,7 +14,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ROLE_LABELS } from '../../features/auth/roles';
-import { usePrakti } from '../../context/PraktiContext';
 import {
   completeStaffRegistration,
   pendingStaffRegistration,
@@ -22,18 +21,20 @@ import {
   formatAuthError,
   loginUser,
   registerUser,
-  toCurrentUser,
+  logoutUser,
   type UserRole,
 } from '../../services/authService';
 import { cardShadow, colors, radius, spacing, typography } from '../../theme';
 
 interface Props {
   onBypassDemo?: () => void;
+  sessionMessage?: string;
+  onRetrySession?: () => void;
+  onAuthenticated?: () => void;
 }
 
-export function AuthScreen({ onBypassDemo }: Props) {
+export function AuthScreen({ onBypassDemo, sessionMessage, onRetrySession, onAuthenticated }: Props) {
   const insets = useSafeAreaInsets();
-  const { masuk } = usePrakti();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
 
@@ -43,7 +44,7 @@ export function AuthScreen({ onBypassDemo }: Props) {
   const [role, setRole] = useState<UserRole>('praktikan');
   const [nimOrCode, setNimOrCode] = useState('');
 
-  const [verification, setVerification] = useState(false);
+  const [verification, setVerification] = useState(!!sessionMessage);
   const [notice, setNotice] = useState('');
   useEffect(() => { let active = true; pendingStaffRegistration().then((value) => { if (active) setVerification(value); }).catch(() => {}); return () => { active = false; }; }, []);
   const [loading, setLoading] = useState(false);
@@ -73,11 +74,9 @@ export function AuthScreen({ onBypassDemo }: Props) {
     setLoading(true);
 
     try {
-      const profile =
-        mode === 'login'
-          ? await loginUser(email, password)
-          : await registerUser(email, password, name, role, nimOrCode);
-      masuk(toCurrentUser(profile));
+      if (mode === 'login') await loginUser(email, password);
+      else await registerUser(email, password, name, role, nimOrCode);
+      onAuthenticated?.();
     } catch (err: any) {
       if (err?.code === 'app/email-verification-required' || err?.code === 'app/profile-not-found') setVerification(true);
       const pesan = formatAuthError(err?.code ?? '', {
@@ -99,6 +98,12 @@ export function AuthScreen({ onBypassDemo }: Props) {
           <Text style={styles.logo}>PRAKTI</Text>
           <Text style={styles.tagline}>Autentikasi Kegiatan Praktikum</Text>
         </View>
+
+        {sessionMessage && <View style={styles.formCard} accessibilityRole="alert">
+          <Text style={styles.errorText}>{sessionMessage}</Text>
+          <Pressable onPress={onRetrySession}><Text style={styles.bypassText}>Coba baca profil lagi</Text></Pressable>
+          <Pressable onPress={() => void logoutUser().catch(() => setErrorMessage('Gagal keluar. Periksa koneksi lalu coba lagi.'))}><Text style={styles.bypassText}>Keluar dan ganti akun</Text></Pressable>
+        </View>}
 
         <View style={styles.tabContainer}>
           <Pressable
@@ -138,7 +143,7 @@ export function AuthScreen({ onBypassDemo }: Props) {
           {notice ? <Text accessibilityLiveRegion="polite">{notice}</Text> : null}
           <Pressable disabled={loading} style={styles.submitBtn} onPress={async () => {
             setLoading(true); setErrorMessage(null);
-            try { const profile = await completeStaffRegistration({ name, role, nimOrCode }); masuk(toCurrentUser(profile)); }
+            try { await completeStaffRegistration({ name, role, nimOrCode }); onAuthenticated?.(); }
             catch (err: any) { setErrorMessage(formatAuthError(err?.code, { role })); }
             finally { setLoading(false); }
           }}><Text style={styles.submitBtnText}>Saya sudah verifikasi · Lanjutkan</Text></Pressable>

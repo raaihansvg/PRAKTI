@@ -69,7 +69,7 @@ export function NotifikasiProvider({ children }: { children: ReactNode }) {
     // Wait for the previous account/request, also safe under Strict Mode effect replay.
     void (async () => {
       await berjalan.current;
-      if (aktif && uid) await daftar(true);
+      if (aktif && uid) await daftar(false);
     })();
     return () => { aktif = false; batalkan(); };
   }, [uid, daftar]);

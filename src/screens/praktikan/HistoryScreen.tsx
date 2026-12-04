@@ -1,8 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader } from '../../components/AppHeader';
 import { EmptyState } from '../../components/EmptyState';
+import { BottomSheet } from '../../components/BottomSheet';
 import { StatusBadge } from '../../components/StatusBadge';
 import { LABEL_DENDA, formatRupiah } from '../../features/pembayaran/kontrak';
 import { useDenda } from '../../features/pembayaran/hooks';
@@ -22,6 +24,7 @@ export function HistoryScreen({ navigation }: Props) {
   const { sesi, presensi, retryPracticum } = usePrakti();
   const status = useStatusPresensi();
   const denda = useDenda();
+  const [detailId, setDetailId] = useState<string | null>(null);
   if (!praktikan) return null;
 
   // SRS-009: jangan tampilkan "Belum ada riwayat" sebelum data presensi benar-benar termuat.
@@ -35,9 +38,19 @@ export function HistoryScreen({ navigation }: Props) {
   }
 
   const data = riwayatPraktikan(presensi, sesi, praktikan.id);
+  const detail = data.find(item => item.sesi.id === detailId);
 
   return (
     <View style={styles.root}>
+      <BottomSheet visible={!!detail} title="Detail riwayat" onClose={() => setDetailId(null)}>
+        {detail && <View style={{ gap: spacing.sm }}>
+          <Text style={styles.title}>{detail.sesi.praktikum} · {detail.sesi.kelas}</Text>
+          <Text>{formatTanggal(detail.sesi.tanggal)} · {detail.sesi.modul}</Text>
+          <Text>Hadir pukul {formatJamDetik(detail.presensi.waktuHadir)}</Text>
+          <Text>{LABEL_REKAP[detail.presensi.statusWaktu ?? 'diproses']}</Text>
+          <Text>{detail.sesi.ruang}</Text>
+        </View>}
+      </BottomSheet>
       <AppHeader subtitle="Riwayat Kehadiran" onBack={navigation.goBack} />
       <FlatList
         data={data}
@@ -54,7 +67,7 @@ export function HistoryScreen({ navigation }: Props) {
         renderItem={({ item }) => {
           const tagihan = denda.daftar.find(d => d.attendanceId === `${item.sesi.id}~${praktikan.id}`);
           return (
-          <View style={styles.card}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Detail riwayat ${item.sesi.praktikum}`} onPress={() => setDetailId(item.sesi.id)} style={styles.card}>
             <Ionicons name="checkmark-circle" size={28} color={colors.success} />
             <View style={styles.text}>
               <Text style={styles.title}>
@@ -66,7 +79,7 @@ export function HistoryScreen({ navigation }: Props) {
               {item.presensi.statusWaktu === 'terlambat' && <Text style={styles.meta}>{item.presensi.menitTerlambat} menit melewati toleransi</Text>}
               {tagihan && <><Text style={styles.meta}>{formatRupiah(tagihan.nominal)}</Text><StatusBadge label={LABEL_DENDA[tagihan.status]} tone={tagihan.status === 'lunas' ? 'success' : tagihan.status === 'dibebaskan' ? 'neutral' : tagihan.status === 'gagal' ? 'danger' : 'warning'} /></>}
             </View>
-          </View>
+          </Pressable>
         ); }}
       />
     </View>

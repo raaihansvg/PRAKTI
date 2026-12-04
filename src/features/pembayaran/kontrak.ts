@@ -10,7 +10,11 @@
  *   Dibuat dan diubah HANYA oleh server (buatTransaksi & midtransNotifikasi). Aplikasi hanya membaca.
  */
 
-export type StatusDenda = 'belum_dibayar' | 'pending' | 'lunas' | 'gagal' | 'dibebaskan';
+export type StatusDenda = 'belum_bayar' | 'pending' | 'lunas' | 'gagal' | 'dibebaskan';
+/** Compatibility for invoices written before the Sprint 4 contract was aligned. */
+export function normalisasiStatusDenda(status: StatusDenda | 'belum_dibayar'): StatusDenda {
+  return status === 'belum_dibayar' ? 'belum_bayar' : status;
+}
 export type StatusPembayaran = 'pending' | 'success' | 'failed';
 
 export interface Denda {
@@ -64,10 +68,10 @@ export const URL_KEMBALI_APLIKASI = 'prakti://pembayaran';
 export const MASA_BERLAKU_MENIT = 60;
 
 /** Denda yang boleh dibuatkan transaksi baru. */
-export const DENDA_BISA_DIBAYAR: readonly StatusDenda[] = ['belum_dibayar', 'gagal', 'pending'];
+export const DENDA_BISA_DIBAYAR: readonly StatusDenda[] = ['belum_bayar', 'gagal', 'pending'];
 
 export const LABEL_DENDA: Record<StatusDenda, string> = {
-  belum_dibayar: 'Belum dibayar',
+  belum_bayar: 'Belum dibayar',
   pending: 'Menunggu pembayaran',
   lunas: 'Lunas',
   gagal: 'Gagal',

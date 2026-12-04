@@ -31,7 +31,7 @@ test('exact deadline is on time; +1ms creates one invoice and freezes amount/cla
   assert.equal((await db.doc(`attendance/${present('edge')}`).get()).data().statusWaktu,'tepat_waktu');
   assert.equal(await fine('edge'),undefined);
   await seedAttendance('student'); await Promise.all(Array.from({length:4},()=>prosesPresensi(db,present('student'))));
-  const first=await fine('student'); assert.equal(first.status,'belum_dibayar');assert.equal(first.nominal,10000);assert.equal(first.menitTerlambat,1);
+  const first=await fine('student'); assert.equal(first.status,'belum_bayar');assert.equal(first.nominal,10000);assert.equal(first.menitTerlambat,1);
   assert.equal(first.attendanceId,present('student'));assert.equal(first.praktikanId,'student');assert.equal(first.classId,'a');assert.equal(first.sessionId,'s');
   assert.equal(first.tanggal,'2026-11-30');assert.match(first.sesiNama,/Basis Data/);
   await db.doc('classes/a').update({nominalDenda:20000,toleransiMenit:120});
@@ -47,7 +47,7 @@ test('all permission/attendance event orders, repeated and concurrent deliveries
   assert.equal((await db.doc(`attendance/${present('no-attendance')}`).get()).exists,false);assert.equal(await fine('no-attendance'),undefined);
   for(const order of ['approval-first','attendance-first','approval-trigger-delayed','concurrent']) {
     const uid=order;
-    if(order==='attendance-first') { await seedAttendance(uid);await prosesPresensi(db,present(uid));assert.equal((await fine(uid)).status,'belum_dibayar'); }
+    if(order==='attendance-first') { await seedAttendance(uid);await prosesPresensi(db,present(uid));assert.equal((await fine(uid)).status,'belum_bayar'); }
     await seedPermit(uid);
     if(order==='approval-first') await prosesIzinDisetujui(db,uid);
     if(order!=='attendance-first') await seedAttendance(uid);
@@ -59,7 +59,7 @@ test('all permission/attendance event orders, repeated and concurrent deliveries
     assert.equal((await db.collection('denda').where('attendanceId','==',present(uid)).get()).size,1);
   }
   await seedAttendance('rejected');await seedPermit('rejected','Ditolak'); await prosesIzinDisetujui(db,'rejected');await prosesPresensi(db,present('rejected'));
-  assert.equal((await fine('rejected')).status,'belum_dibayar');
+  assert.equal((await fine('rejected')).status,'belum_bayar');
 });
 test('waiver tombstone preserves exemption even if permission record later disappears; paid invoices remain attendance-independent',options,async()=>{
   await db.doc('izin/approval-first').delete();
@@ -97,7 +97,7 @@ test('integrated attendance → visible invoice → Snap → signed webhook; lat
     await seedAttendance(uid); await prosesPresensi(db,present(uid));
     const client=f.client(uid);
     const visible=await getDocs(query(collection(client,'denda'),where('praktikanId','==',uid)));
-    assert.equal(visible.size,1);assert.equal(visible.docs[0].data().status,'belum_dibayar');
+    assert.equal(visible.size,1);assert.equal(visible.docs[0].data().status,'belum_bayar');
     const before=(await db.doc(`attendance/${present(uid)}`).get()).data();
     let status='pending';
     const midtrans={buatSnap:async body=>{assert.equal(body.transaction_details.gross_amount,10000);return {token:'fixture',redirect_url:'https://app.sandbox.midtrans.com/snap/fixture'};},cekStatus:async order_id=>({order_id,gross_amount:'10000.00',transaction_status:status,payment_type:'bank_transfer'})};

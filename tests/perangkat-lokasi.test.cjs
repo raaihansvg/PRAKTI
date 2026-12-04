@@ -4,6 +4,21 @@ const path = require('node:path');
 const load = require('./helpers/load-typescript.cjs');
 const filename = path.resolve(__dirname, '../src/features/presensi/perangkatLokasi.ts');
 
+test('radius recheck requests a fresh GPS fix instead of Expo Web unlimited cache', async () => {
+  let calls = 0;
+  const {ambilPosisi} = load(filename, {'expo-location': {
+    Accuracy: {High: 4},
+    getForegroundPermissionsAsync: async () => ({granted:true}),
+    hasServicesEnabledAsync: async () => true,
+    getCurrentPositionAsync: async options => {
+      assert.equal(options.maximumAge, 0);
+      return {coords:{latitude:++calls,longitude:110,accuracy:10}};
+    },
+  }});
+  assert.equal((await ambilPosisi()).posisi.lat,1);
+  assert.equal((await ambilPosisi()).posisi.lat,2);
+});
+
 test('denied location permission never requests GPS, including permanent denial', async () => {
   for (const canAskAgain of [true, false]) {
     let prompts = 0;

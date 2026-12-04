@@ -22,7 +22,7 @@ import { formatTanggal } from '../../utils/date';
 type Props = ScreenProps<'Tagihan'>;
 
 const LABEL_TOMBOL: Partial<Record<Denda['status'], string>> = {
-  belum_dibayar: 'Bayar',
+  belum_bayar: 'Bayar',
   pending: 'Lanjutkan Pembayaran',
   gagal: 'Bayar Ulang',
 };
@@ -39,7 +39,7 @@ export function TagihanScreen({ navigation }: Props) {
   const toast = useToast();
   const [diproses, setDiproses] = useState<string | null>(null);
 
-  const terbuka = daftar.filter((d) => d.status === 'belum_dibayar' || d.status === 'gagal' || d.status === 'pending');
+  const terbuka = daftar.filter((d) => d.status === 'belum_bayar' || d.status === 'gagal' || d.status === 'pending');
   const total = terbuka.reduce((jumlah, d) => jumlah + d.nominal, 0);
 
   async function bayar(denda: Denda) {

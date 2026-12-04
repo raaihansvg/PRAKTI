@@ -40,7 +40,7 @@ export async function prosesPresensi(db: Firestore, attendanceId: string) {
     const denda: Omit<Denda, 'id'> = {
       ...ids, attendanceId, sesiNama: `${kelas.namaPraktikum} · ${sesi.modul}`, tanggal: sesi.tanggal,
       menitTerlambat: hasil.menitTerlambat, nominal: kelas.nominalDenda,
-      status: bebas ? 'dibebaskan' : 'belum_dibayar', orderIdTerakhir: null, createdAt: now, updatedAt: now,
+      status: bebas ? 'dibebaskan' : 'belum_bayar', orderIdTerakhir: null, createdAt: now, updatedAt: now,
     };
     tx.create(dendaRef, denda);
   });

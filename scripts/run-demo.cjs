@@ -1,0 +1,10 @@
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const cloud=process.argv[2]==='cloud';
+const settings=cloud?JSON.parse(fs.readFileSync(path.join(root,'demo-cloud.local.json'),'utf8')):{EXPO_PUBLIC_USE_FIREBASE_EMULATORS:'true',EXPO_PUBLIC_FIREBASE_PROJECT_ID:'demo-prakti-integration',EXPO_PUBLIC_FIREBASE_EMULATOR_HOST:'127.0.0.1'};
+if(cloud && settings.EXPO_PUBLIC_FIREBASE_PROJECT_ID!=='prakti-f8142')throw Error('Target cloud harus prakti-f8142.');
+const child=spawn(process.execPath,[path.join(root,'node_modules/expo/bin/cli'),'start','--web','--localhost','--port',process.env.PRAKTI_WEB_PORT || '8081'],{cwd:root,env:{...process.env,...settings},stdio:'inherit'});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));
+child.on('exit',code=>{process.exitCode=code||0;});

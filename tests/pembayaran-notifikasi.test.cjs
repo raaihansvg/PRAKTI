@@ -62,7 +62,7 @@ const read = async (p) => {
 
 test('trigger denda baru mengirim hanya ke pemilik denda', async () => {
   const terkirim = await denganFetch(() => dispatcher.notifikasiDendaBaru('d1', {
-    praktikanId: 'u1', sesiNama: 'Basis Data · Modul 2', menitTerlambat: 12, nominal: 10000, status: 'belum_dibayar',
+    praktikanId: 'u1', sesiNama: 'Basis Data · Modul 2', menitTerlambat: 12, nominal: 10000, status: 'belum_bayar',
   }, { read }));
   assert.equal(terkirim.length, 1);
   assert.equal(terkirim[0].to, 'ExpoPushToken[u1]');

@@ -1,44 +1,34 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApp, getApps, initializeApp } from 'firebase/app';
-import {
-  getAuth,
-  getReactNativePersistence,
-  initializeAuth,
-} from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { browserLocalPersistence, connectAuthEmulator, getAuth, getReactNativePersistence, initializeAuth } from 'firebase/auth';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 import { Platform } from 'react-native';
+import { firebaseSettings } from '../config/firebase';
 
-/**
- * Konfigurasi Firebase resmi untuk PRAKTI.
- */
-export const firebaseConfig = {
-  apiKey: 'AIzaSyB8aND0gIOdRRsj96FjcdGrAEmq3SyHDwY',
-  authDomain: 'prakti-f938a.firebaseapp.com',
-  databaseURL: 'https://prakti-f938a-default-rtdb.asia-southeast1.firebasedatabase.app',
-  projectId: 'prakti-f938a',
-  storageBucket: 'prakti-f938a.firebasestorage.app',
-  messagingSenderId: '66616717405',
-  appId: '1:66616717405:web:ed90a2df59cb1032d5ddb4',
-  measurementId: 'G-XFGBSPG2FQ',
-};
-
-// Inisialisasi Firebase App (singleton)
-export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-
-// Inisialisasi Auth dengan AsyncStorage di platform mobile (Android/iOS)
-// agar sesi login tetap tersimpan saat aplikasi ditutup
+const settings = firebaseSettings({
+  emulators: process.env.EXPO_PUBLIC_USE_FIREBASE_EMULATORS,
+  host: process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+}, Platform.OS);
+export const firebaseConfig = settings.config;
+export const usingEmulators = settings.emulators;
+const alreadyInitialized = getApps().length > 0;
+export const app = alreadyInitialized ? getApp() : initializeApp(firebaseConfig);
 export const auth = (() => {
-  if (Platform.OS === 'web') {
-    return getAuth(app);
-  }
-  try {
-    return initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
-    });
-  } catch {
-    return getAuth(app);
-  }
+  // Keep web reloads independent of IndexedDB polling/locks. Role authorization
+  // still comes exclusively from the server profile and Firestore Rules.
+  try { return initializeAuth(app, { persistence: Platform.OS === 'web' ? browserLocalPersistence : getReactNativePersistence(AsyncStorage) }); }
+  catch { return getAuth(app); }
 })();
-
-// Inisialisasi Cloud Firestore
 export const db = getFirestore(app);
+if (usingEmulators && !alreadyInitialized) {
+  connectAuthEmulator(auth, `http://${settings.host}:19099`, { disableWarnings: true });
+  connectFirestoreEmulator(db, settings.host, 18088);
+  connectFunctionsEmulator(getFunctions(app), settings.host, 15001);
+}

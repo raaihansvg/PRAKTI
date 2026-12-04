@@ -1,0 +1,19 @@
+(node:41653) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS web registration, verification where required, and reload persistence: aslab
+PASS web registration, verification where required, and reload persistence: asprak
+PASS web registration, verification where required, and reload persistence: praktikan
+PASS web Aslab creates Lab.
+PASS web exact lookup and Asprak assignment.
+PASS web CSV template, review invalid account and accepted-only participant import.
+PASS web Asprak creates schedule and matching-date session.
+PASS web owner edits fine after schedule/session; populated Lab delete remains blocked.
+PASS web unopened attendance disabled, confirmed session open and realtime student update.
+PASS browser synthetic outside-radius location blocks attendance.
+PASS actual Functions trigger produces exactly one Rp15000 invoice after browser attendance; reload prevents duplicate.
+PASS real Midtrans Snap Sandbox checkout opened from application.
+PASS real Sandbox BNI virtual account generated.
+PASS payment submitted to official BNI Sandbox simulator.
+PASS real Sandbox simulator payment -> genuine HTTPS webhook -> Status API verification -> payment success and invoice lunas in browser.
+PASS Sandbox return to merchant completes Expo Web auth session and keeps invoice lunas.
+PASS web payment history success, order and timestamp persist after reload.

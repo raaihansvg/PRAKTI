@@ -94,7 +94,7 @@ type Dokumen = Record<string, unknown> | undefined;
 
 /** Tagihan denda baru: kirim hanya ke praktikan pemilik denda. */
 export async function notifikasiDendaBaru(id: string, denda: Dokumen, io: { read: ReadDocument }): Promise<HasilKirim | null> {
-  if (!denda || typeof denda.praktikanId !== 'string' || denda.status !== 'belum_dibayar') return null;
+  if (!denda || typeof denda.praktikanId !== 'string' || !['belum_bayar', 'belum_dibayar'].includes(String(denda.status))) return null;
   const send = createPushSender(io.read, async () => []);
   return send.kirimKePengguna([denda.praktikanId], pesanDendaBaru({
     id, sesiNama: String(denda.sesiNama), menitTerlambat: Number(denda.menitTerlambat), nominal: Number(denda.nominal),

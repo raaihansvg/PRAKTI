@@ -1,0 +1,730 @@
+TAP version 13
+# Subtest: membaca respons zero-shot Hugging Face dan memilih skor tertinggi
+ok 1 - membaca respons zero-shot Hugging Face dan memilih skor tertinggi
+  ---
+  duration_ms: 3.790958
+  type: 'test'
+  ...
+# Subtest: membaca format zero-shot lama { labels, scores }
+ok 2 - membaca format zero-shot lama { labels, scores }
+  ---
+  duration_ms: 0.433096
+  type: 'test'
+  ...
+# Subtest: skor persen dinormalisasi ke 0..1 dan respons tanpa kategori ditolak
+ok 3 - skor persen dinormalisasi ke 0..1 dan respons tanpa kategori ditolak
+  ---
+  duration_ms: 0.936707
+  type: 'test'
+  ...
+# Subtest: body request Hugging Face berisi teks dan semua kategori izin
+ok 4 - body request Hugging Face berisi teks dan semua kategori izin
+  ---
+  duration_ms: 0.341504
+  type: 'test'
+  ...
+# Subtest: URL Hugging Face terdeteksi otomatis
+ok 5 - URL Hugging Face terdeteksi otomatis
+  ---
+  duration_ms: 254.785614
+  type: 'test'
+  ...
+# Subtest: all three roles map without changing UID; unknown/legacy roles cannot become praktikan
+ok 6 - all three roles map without changing UID; unknown/legacy roles cannot become praktikan
+  ---
+  duration_ms: 122.115272
+  type: 'test'
+  ...
+# Subtest: staff registration stages locally without creating a profile; verification resumes with same UID and requested role
+ok 7 - staff registration stages locally without creating a profile; verification resumes with same UID and requested role
+  ---
+  duration_ms: 298.373639
+  type: 'test'
+  ...
+# Subtest: whitelist rejection after verification retains Auth account and draft for continuation
+ok 8 - whitelist rejection after verification retains Auth account and draft for continuation
+  ---
+  duration_ms: 105.114803
+  type: 'test'
+  ...
+# Subtest: Praktikan registration stays immediate and failed profile creation cleans Auth account
+ok 9 - Praktikan registration stays immediate and failed profile creation cleans Auth account
+  ---
+  duration_ms: 196.928837
+  type: 'test'
+  ...
+# Subtest: migrated staff cannot log in until email ownership verified; student remains unaffected
+ok 10 - migrated staff cannot log in until email ownership verified; student remains unaffected
+  ---
+  duration_ms: 111.195774
+  type: 'test'
+  ...
+# Subtest: legacy login requests migration while a migrated account logs in with the same UID
+ok 11 - legacy login requests migration while a migrated account logs in with the same UID
+  ---
+  duration_ms: 166.074785
+  type: 'test'
+  ...
+# Subtest: route role matrix rejects cross-role operational screens
+ok 12 - route role matrix rejects cross-role operational screens
+  ---
+  duration_ms: 0.590937
+  type: 'test'
+  ...
+# Pembacaan profil sesi gagal { code: 'unavailable' }
+# Pembacaan profil sesi gagal { code: 'permission-denied' }
+# (node:30299) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid server profile enters the role; empty cache cannot remove an authenticated profile
+ok 13 - valid server profile enters the role; empty cache cannot remove an authenticated profile
+  ---
+  duration_ms: 510.716352
+  type: 'test'
+  ...
+# Subtest: temporary profile failure preserves Auth and identity, blocks routes with actionable retry, then recovers
+ok 14 - temporary profile failure preserves Auth and identity, blocks routes with actionable retry, then recovers
+  ---
+  duration_ms: 237.696494
+  type: 'test'
+  ...
+# Subtest: server confirmation timeout offers retry rather than accepting an absent cached profile
+ok 15 - server confirmation timeout offers retry rather than accepting an absent cached profile
+  ---
+  duration_ms: 170.584818
+  type: 'test'
+  ...
+# Subtest: authoritative missing profile and denied access are distinct from Auth logout
+ok 16 - authoritative missing profile and denied access are distinct from Auth logout
+  ---
+  duration_ms: 309.289146
+  type: 'test'
+  ...
+# Subtest: verification, unsupported role and profile UID mismatch never enter protected role
+ok 17 - verification, unsupported role and profile UID mismatch never enter protected role
+  ---
+  duration_ms: 294.145013
+  type: 'test'
+  ...
+# Subtest: stale success/error callbacks after account change or disposal cannot clear or restore another account
+ok 18 - stale success/error callbacks after account change or disposal cannot clear or restore another account
+  ---
+  duration_ms: 27.998568
+  type: 'test'
+  ...
+# Subtest: owner isolation, unique student counts, logical Labs sharing a room, current/next session and finance buckets
+ok 19 - owner isolation, unique student counts, logical Labs sharing a room, current/next session and finance buckets
+  ---
+  duration_ms: 3.493397
+  type: 'test'
+  ...
+# Subtest: day/week/month use half-open WIB boundaries across Monday, month/year and leap day
+ok 20 - day/week/month use half-open WIB boundaries across Monday, month/year and leap day
+  ---
+  duration_ms: 0.870179
+  type: 'test'
+  ...
+# Subtest: history follows actual session update times and owned transfer audit; empty data and unavailable locations are explicit
+ok 21 - history follows actual session update times and owned transfer audit; empty data and unavailable locations are explicit
+  ---
+  duration_ms: 1.244932
+  type: 'test'
+  ...
+# Subtest: assignment location overrides remain visible within their logical Lab; closed/current records update without fixtures in production
+ok 22 - assignment location overrides remain visible within their logical Lab; closed/current records update without fixtures in production
+  ---
+  duration_ms: 0.746664
+  type: 'test'
+  ...
+# Subtest: server lateness policy: early, exact boundary, +1ms, rounded minutes, zero/max tolerance
+ok 23 - server lateness policy: early, exact boundary, +1ms, rounded minutes, zero/max tolerance
+  ---
+  duration_ms: 6.431187
+  type: 'test'
+  ...
+# Subtest: WIB start is independent of host timezone; invalid policies fail without invented defaults
+ok 24 - WIB start is independent of host timezone; invalid policies fail without invented defaults
+  ---
+  duration_ms: 3.232591
+  type: 'test'
+  ...
+# Subtest: app defaults to isolated demo emulators and the right host for Android/web
+ok 25 - app defaults to isolated demo emulators and the right host for Android/web
+  ---
+  duration_ms: 1.200047
+  type: 'test'
+  ...
+# Subtest: cloud must be explicit and complete; the team project is always rejected
+ok 26 - cloud must be explicit and complete; the team project is always rejected
+  ---
+  duration_ms: 0.691778
+  type: 'test'
+  ...
+# Subtest: parseCsv handles BOM, quotes, escaped quotes, semicolons, and blank lines
+ok 27 - parseCsv handles BOM, quotes, escaped quotes, semicolons, and blank lines
+  ---
+  duration_ms: 6.107681
+  type: 'test'
+  ...
+# Subtest: SRS-021/022/023 have three distinct CSV templates that parse cleanly
+ok 28 - SRS-021/022/023 have three distinct CSV templates that parse cleanly
+  ---
+  duration_ms: 38.883651
+  type: 'test'
+  ...
+# Subtest: SRS-021 review engine binds rows to one course, tracks per-row errors, supports edit/accept/reject
+ok 29 - SRS-021 review engine binds rows to one course, tracks per-row errors, supports edit/accept/reject
+  ---
+  duration_ms: 8.185725
+  type: 'test'
+  ...
+# Subtest: SRS-022 matches praktikan by NIM/email, flags unregistered/role-mismatch/duplicates, and moves atomically
+ok 30 - SRS-022 matches praktikan by NIM/email, flags unregistered/role-mismatch/duplicates, and moves atomically
+  ---
+  duration_ms: 66.191412
+  type: 'test'
+  ...
+# Subtest: SRS-023 enforces Asprak role on assign/import and blocks move if Asprak has an open session
+ok 31 - SRS-023 enforces Asprak role on assign/import and blocks move if Asprak has an open session
+  ---
+  duration_ms: 8.876099
+  type: 'test'
+  ...
+# Subtest: both identifiers must match even when the other supplied identifier is unknown
+ok 32 - both identifiers must match even when the other supplied identifier is unknown
+  ---
+  duration_ms: 88.409562
+  type: 'test'
+  ...
+# Subtest: import client sends only requested identifiers in bounded batches and deduplicates minimal results
+ok 33 - import client sends only requested identifiers in bounded batches and deduplicates minimal results
+  ---
+  duration_ms: 23.725685
+  type: 'test'
+  ...
+# Subtest: izin bisa diajukan kapan saja, termasuk sesi yang sudah ditutup
+ok 34 - izin bisa diajukan kapan saja, termasuk sesi yang sudah ditutup
+  ---
+  duration_ms: 53.441221
+  type: 'test'
+  ...
+# Subtest: sesi yang sudah ditutup dan sudah dihadiri tetap disembunyikan
+ok 35 - sesi yang sudah ditutup dan sudah dihadiri tetap disembunyikan
+  ---
+  duration_ms: 0.387492
+  type: 'test'
+  ...
+# Subtest: sesi yang sudah ditutup tetap terkunci bila sudah ada izin Menunggu
+ok 36 - sesi yang sudah ditutup tetap terkunci bila sudah ada izin Menunggu
+  ---
+  duration_ms: 0.272744
+  type: 'test'
+  ...
+# Subtest: sesi yang sudah dihadiri praktikan disembunyikan, presensi orang lain tidak berpengaruh
+ok 37 - sesi yang sudah dihadiri praktikan disembunyikan, presensi orang lain tidak berpengaruh
+  ---
+  duration_ms: 0.268122
+  type: 'test'
+  ...
+# Subtest: izin Menunggu atau Disetujui mengunci sesi, izin Ditolak boleh diajukan ulang
+ok 38 - izin Menunggu atau Disetujui mengunci sesi, izin Ditolak boleh diajukan ulang
+  ---
+  duration_ms: 0.396948
+  type: 'test'
+  ...
+# Subtest: izin praktikan lain tidak mengunci sesi
+ok 39 - izin praktikan lain tidak mengunci sesi
+  ---
+  duration_ms: 0.147568
+  type: 'test'
+  ...
+# Subtest: ditolak lalu diajukan ulang dan Menunggu: sesi terkunci lagi
+ok 40 - ditolak lalu diajukan ulang dan Menunggu: sesi terkunci lagi
+  ---
+  duration_ms: 0.239104
+  type: 'test'
+  ...
+# Subtest: sesi berjalan diurutkan terdekat dulu, lalu sesi lewat dari yang terbaru
+ok 41 - sesi berjalan diurutkan terdekat dulu, lalu sesi lewat dari yang terbaru
+  ---
+  duration_ms: 0.23788
+  type: 'test'
+  ...
+# Subtest: nama sesi memuat praktikum, kelas, dan tanggal
+ok 42 - nama sesi memuat praktikum, kelas, dan tanggal
+  ---
+  duration_ms: 0.709147
+  type: 'test'
+  ...
+# Subtest: validateLabPraktikum enforces radius 10–1000 m, toleransi 0–120 menit, and nominal > 0
+ok 43 - validateLabPraktikum enforces radius 10–1000 m, toleransi 0–120 menit, and nominal > 0
+  ---
+  duration_ms: 6.564053
+  type: 'test'
+  ...
+# Subtest: simpanLabPraktikum creates and updates Lab + physical room, enforcing Aslab ownership
+ok 44 - simpanLabPraktikum creates and updates Lab + physical room, enforcing Aslab ownership
+  ---
+  duration_ms: 6.508218
+  type: 'test'
+  ...
+# Subtest: hapusLabPraktikum blocks deletion if Lab has participants or running/saved sessions, otherwise cleans up
+ok 45 - hapusLabPraktikum blocks deletion if Lab has participants or running/saved sessions, otherwise cleans up
+  ---
+  duration_ms: 2.961674
+  type: 'test'
+  ...
+# Subtest: aktivitasLab reflects labId updates for Maps
+ok 46 - aktivitasLab reflects labId updates for Maps
+  ---
+  duration_ms: 1.004772
+  type: 'test'
+  ...
+# Subtest: jarakMeter menghitung jarak haversine dalam meter
+ok 47 - jarakMeter menghitung jarak haversine dalam meter
+  ---
+  duration_ms: 1.705413
+  type: 'test'
+  ...
+# Subtest: posisi di dalam radius lolos, di luar radius ditolak beserta jaraknya
+ok 48 - posisi di dalam radius lolos, di luar radius ditolak beserta jaraknya
+  ---
+  duration_ms: 0.5082
+  type: 'test'
+  ...
+# Subtest: tepat di batas radius masih dianggap di dalam
+ok 49 - tepat di batas radius masih dianggap di dalam
+  ---
+  duration_ms: 0.390172
+  type: 'test'
+  ...
+# Subtest: akurasi lebih buruk dari batas tidak diputuskan, meski titiknya di dalam radius
+ok 50 - akurasi lebih buruk dari batas tidak diputuskan, meski titiknya di dalam radius
+  ---
+  duration_ms: 0.956407
+  type: 'test'
+  ...
+# Subtest: bacaLaboratorium hanya menerima data koordinat dan radius yang valid
+ok 51 - bacaLaboratorium hanya menerima data koordinat dan radius yang valid
+  ---
+  duration_ms: 0.424414
+  type: 'test'
+  ...
+# Subtest: setiap kondisi lokasi punya pesan yang jelas
+ok 52 - setiap kondisi lokasi punya pesan yang jelas
+  ---
+  duration_ms: 1.242909
+  type: 'test'
+  ...
+# Subtest: formatMeter membulatkan meter dan memakai km untuk jarak jauh
+ok 53 - formatMeter membulatkan meter dan memakai km untuk jarak jauh
+  ---
+  duration_ms: 0.94158
+  type: 'test'
+  ...
+# Subtest: invalid coordinates and accuracy never pass the radius guard
+ok 54 - invalid coordinates and accuracy never pass the radius guard
+  ---
+  duration_ms: 0.622939
+  type: 'test'
+  ...
+# Snap gagal untuk PRK-MX8UTU7K-7CDF4FFEBDF7 Error: down
+#     at Object.buatSnap (/home/remoniceguy/Documents/prakti/tests/midtrans.test.cjs:165:24)
+#     at Object.buatTransaksi (eval at load (/home/remoniceguy/Documents/prakti/tests/helpers/load-typescript.cjs:18:3), <anonymous>:74:37)
+#     at async waitForActual (node:assert:644:5)
+#     at async Function.rejects (node:assert:767:25)
+#     at async TestContext.<anonymous> (/home/remoniceguy/Documents/prakti/tests/midtrans.test.cjs:223:3)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: return URL web berasal dari konfigurasi server dan menolak skema tidak aman
+ok 55 - return URL web berasal dari konfigurasi server dan menolak skema tidak aman
+  ---
+  duration_ms: 7.402566
+  type: 'test'
+  ...
+# Subtest: Snap memakai override webhook HTTPS dari backend, tanpa memasukkan secret ke body
+ok 56 - Snap memakai override webhook HTTPS dari backend, tanpa memasukkan secret ke body
+  ---
+  duration_ms: 1.885884
+  type: 'test'
+  ...
+# Subtest: tagihan lama belum_dibayar tetap dapat membuat transaksi sesuai kontrak terbaru
+ok 57 - tagihan lama belum_dibayar tetap dapat membuat transaksi sesuai kontrak terbaru
+  ---
+  duration_ms: 3.144283
+  type: 'test'
+  ...
+# Subtest: verifikasiSignature menerima signature sah dan menolak yang diubah
+ok 58 - verifikasiSignature menerima signature sah dan menolak yang diubah
+  ---
+  duration_ms: 2.256936
+  type: 'test'
+  ...
+# Subtest: notification signature uses separate Signature Secret Key, not the API Server Key
+ok 59 - notification signature uses separate Signature Secret Key, not the API Server Key
+  ---
+  duration_ms: 2.58026
+  type: 'test'
+  ...
+# Subtest: petakanStatus sesuai SRS-028
+ok 60 - petakanStatus sesuai SRS-028
+  ---
+  duration_ms: 0.460115
+  type: 'test'
+  ...
+# Subtest: statusBerikut tidak pernah mundur
+ok 61 - statusBerikut tidak pernah mundur
+  ---
+  duration_ms: 0.281702
+  type: 'test'
+  ...
+# Subtest: kegagalan order lama tidak menimpa order baru
+ok 62 - kegagalan order lama tidak menimpa order baru
+  ---
+  duration_ms: 0.252908
+  type: 'test'
+  ...
+# Subtest: order ID ≤ 50 karakter dan hanya karakter yang diizinkan Midtrans
+ok 63 - order ID ≤ 50 karakter dan hanya karakter yang diizinkan Midtrans
+  ---
+  duration_ms: 1.242218
+  type: 'test'
+  ...
+# Subtest: buatTransaksi: nominal dari server, pembayaran pending, denda terhubung ke order
+ok 64 - buatTransaksi: nominal dari server, pembayaran pending, denda terhubung ke order
+  ---
+  duration_ms: 2.447713
+  type: 'test'
+  ...
+# Subtest: buatTransaksi menolak pemanggil yang bukan pemilik, asisten, anonim, dan input berlebih
+ok 65 - buatTransaksi menolak pemanggil yang bukan pemilik, asisten, anonim, dan input berlebih
+  ---
+  duration_ms: 15.637333
+  type: 'test'
+  ...
+# Subtest: buatTransaksi menolak tagihan lunas atau dibebaskan
+ok 66 - buatTransaksi menolak tagihan lunas atau dibebaskan
+  ---
+  duration_ms: 4.843757
+  type: 'test'
+  ...
+# Subtest: ketukan ulang selama transaksi berlaku memakai tautan yang sama (tidak ada pembayaran ganda)
+ok 67 - ketukan ulang selama transaksi berlaku memakai tautan yang sama (tidak ada pembayaran ganda)
+  ---
+  duration_ms: 6.335036
+  type: 'test'
+  ...
+# Subtest: Snap gagal: pemesanan dibatalkan sehingga praktikan dapat mencoba lagi
+ok 68 - Snap gagal: pemesanan dibatalkan sehingga praktikan dapat mencoba lagi
+  ---
+  duration_ms: 4.397601
+  type: 'test'
+  ...
+# Subtest: notifikasi sah + Status API settlement: pembayaran success, denda lunas
+ok 69 - notifikasi sah + Status API settlement: pembayaran success, denda lunas
+  ---
+  duration_ms: 2.781218
+  type: 'test'
+  ...
+# Subtest: signature palsu ditolak dan tidak mengubah apa pun
+ok 70 - signature palsu ditolak dan tidak mengubah apa pun
+  ---
+  duration_ms: 1.538057
+  type: 'test'
+  ...
+# Subtest: isi notifikasi tidak dipercaya: status diambil dari Status API
+ok 71 - isi notifikasi tidak dipercaya: status diambil dari Status API
+  ---
+  duration_ms: 1.352815
+  type: 'test'
+  ...
+# Subtest: idempoten: notifikasi ganda dan pending yang datang terlambat tidak memundurkan status
+ok 72 - idempoten: notifikasi ganda dan pending yang datang terlambat tidak memundurkan status
+  ---
+  duration_ms: 1.533633
+  type: 'test'
+  ...
+# Subtest: expire: pembayaran failed dan denda gagal sehingga bisa dibayar ulang
+ok 73 - expire: pembayaran failed dan denda gagal sehingga bisa dibayar ulang
+  ---
+  duration_ms: 1.291761
+  type: 'test'
+  ...
+# Subtest: nominal Status API yang tidak cocok ditolak; order tidak dikenal diabaikan dengan 200
+ok 74 - nominal Status API yang tidak cocok ditolak; order tidak dikenal diabaikan dengan 200
+  ---
+  duration_ms: 2.056525
+  type: 'test'
+  ...
+# Subtest: waived invoice is final even for successful late or repeated webhooks
+ok 75 - waived invoice is final even for successful late or repeated webhooks
+  ---
+  duration_ms: 0.434647
+  type: 'test'
+  ...
+# Subtest: pesan sesi dibuka memuat praktikum, kelas, ruang, waktu, dan sesiId
+ok 76 - pesan sesi dibuka memuat praktikum, kelas, ruang, waktu, dan sesiId
+  ---
+  duration_ms: 5.136779
+  type: 'test'
+  ...
+# Subtest: pesan keputusan izin membedakan disetujui dan ditolak
+ok 77 - pesan keputusan izin membedakan disetujui dan ditolak
+  ---
+  duration_ms: 3.174806
+  type: 'test'
+  ...
+# Subtest: perubahan jadwal hanya terdeteksi bila hari, jam, ruangan, atau tanggal sesi berubah
+ok 78 - perubahan jadwal hanya terdeteksi bila hari, jam, ruangan, atau tanggal sesi berubah
+  ---
+  duration_ms: 0.672537
+  type: 'test'
+  ...
+# Subtest: susunPesan membuang token tidak valid/duplikat dan memotong per 100
+ok 79 - susunPesan membuang token tidak valid/duplikat dan memotong per 100
+  ---
+  duration_ms: 2.908324
+  type: 'test'
+  ...
+# Subtest: hitungTiket menghitung tiket ok dan error dari respons Expo
+ok 80 - hitungTiket menghitung tiket ok dan error dari respons Expo
+  ---
+  duration_ms: 0.66257
+  type: 'test'
+  ...
+# Subtest: ringkasHasil menjelaskan hasil pengiriman ke asisten
+ok 81 - ringkasHasil menjelaskan hasil pengiriman ke asisten
+  ---
+  duration_ms: 0.43068
+  type: 'test'
+  ...
+# Subtest: formatRupiah memakai pemisah ribuan titik
+ok 82 - formatRupiah memakai pemisah ribuan titik
+  ---
+  duration_ms: 2.906211
+  type: 'test'
+  ...
+# Subtest: jenis notifikasi hanya dikirim saat status berubah
+ok 83 - jenis notifikasi hanya dikirim saat status berubah
+  ---
+  duration_ms: 0.524192
+  type: 'test'
+  ...
+# Subtest: mengetuk notifikasi membuka layar yang sesuai
+ok 84 - mengetuk notifikasi membuka layar yang sesuai
+  ---
+  duration_ms: 1.805861
+  type: 'test'
+  ...
+# Subtest: trigger denda baru mengirim hanya ke pemilik denda
+ok 85 - trigger denda baru mengirim hanya ke pemilik denda
+  ---
+  duration_ms: 2.029624
+  type: 'test'
+  ...
+# Subtest: trigger pembayaran mengirim berhasil/gagal ke pemilik saja, sekali per transisi
+ok 86 - trigger pembayaran mengirim berhasil/gagal ke pemilik saja, sekali per transisi
+  ---
+  duration_ms: 1.8618
+  type: 'test'
+  ...
+# Subtest: radius recheck requests a fresh GPS fix instead of Expo Web unlimited cache
+ok 87 - radius recheck requests a fresh GPS fix instead of Expo Web unlimited cache
+  ---
+  duration_ms: 181.160126
+  type: 'test'
+  ...
+# Subtest: denied location permission never requests GPS, including permanent denial
+ok 88 - denied location permission never requests GPS, including permanent denial
+  ---
+  duration_ms: 216.432483
+  type: 'test'
+  ...
+# Subtest: disabled GPS returns an actionable state without acquiring a position
+ok 89 - disabled GPS returns an actionable state without acquiring a position
+  ---
+  duration_ms: 68.282439
+  type: 'test'
+  ...
+# Subtest: class and participant CRUD persist independently of a repository instance
+ok 90 - class and participant CRUD persist independently of a repository instance
+  ---
+  duration_ms: 131.819143
+  type: 'test'
+  ...
+# Subtest: duplicate enrollment, unknown accounts, and UID reassignment are rejected atomically
+ok 91 - duplicate enrollment, unknown accounts, and UID reassignment are rejected atomically
+  ---
+  duration_ms: 2.332143
+  type: 'test'
+  ...
+# Subtest: writes require a signed-in assistant, including after role revocation
+ok 92 - writes require a signed-in assistant, including after role revocation
+  ---
+  duration_ms: 1.281916
+  type: 'test'
+  ...
+# Subtest: class and schedule deletion preserve referenced data; child cleanup restores counts
+ok 93 - class and schedule deletion preserve referenced data; child cleanup restores counts
+  ---
+  duration_ms: 3.269213
+  type: 'test'
+  ...
+# Subtest: moving an unopened session updates both schedule references atomically
+ok 94 - moving an unopened session updates both schedule references atomically
+  ---
+  duration_ms: 2.375794
+  type: 'test'
+  ...
+# Subtest: wrong dates and deleted references cannot create partial records or counters
+ok 95 - wrong dates and deleted references cannot create partial records or counters
+  ---
+  duration_ms: 1.533374
+  type: 'test'
+  ...
+# Subtest: opened sessions retain history and closed sessions are terminal
+ok 96 - opened sessions retain history and closed sessions are terminal
+  ---
+  duration_ms: 2.42989
+  type: 'test'
+  ...
+# Subtest: validation handles whitespace, leap days, invalid calendar dates and time boundaries
+ok 97 - validation handles whitespace, leap days, invalid calendar dates and time boundaries
+  ---
+  duration_ms: 2.069067
+  type: 'test'
+  ...
+# Subtest: a maximum-length Firebase UID can be enrolled, edited, and removed
+ok 98 - a maximum-length Firebase UID can be enrolled, edited, and removed
+  ---
+  duration_ms: 1.297666
+  type: 'test'
+  ...
+# Subtest: schedule can be saved and edited with labId; old schedules without labId remain valid
+ok 99 - schedule can be saved and edited with labId; old schedules without labId remain valid
+  ---
+  duration_ms: 1.819088
+  type: 'test'
+  ...
+# Subtest: presensi hanya bisa diajukan saat sesi dibuka
+ok 100 - presensi hanya bisa diajukan saat sesi dibuka
+  ---
+  duration_ms: 2.384723
+  type: 'test'
+  ...
+# Subtest: praktikan yang sudah presensi tidak bisa presensi lagi, termasuk setelah sesi ditutup
+ok 101 - praktikan yang sudah presensi tidak bisa presensi lagi, termasuk setelah sesi ditutup
+  ---
+  duration_ms: 0.470378
+  type: 'test'
+  ...
+# Subtest: presensi praktikan lain atau sesi lain tidak dihitung
+ok 102 - presensi praktikan lain atau sesi lain tidak dihitung
+  ---
+  duration_ms: 0.260192
+  type: 'test'
+  ...
+# Subtest: setiap keadaan yang menolak presensi punya pesan
+ok 103 - setiap keadaan yang menolak presensi punya pesan
+  ---
+  duration_ms: 0.603831
+  type: 'test'
+  ...
+# Subtest: opening a session sends to its class only after commit; failed commit sends nothing
+ok 104 - opening a session sends to its class only after commit; failed commit sends nothing
+  ---
+  duration_ms: 385.940235
+  type: 'test'
+  ...
+# Subtest: Disetujui delegates recipient resolution to the server after commit
+ok 105 - Disetujui delegates recipient resolution to the server after commit
+  ---
+  duration_ms: 147.039162
+  type: 'test'
+  ...
+# Subtest: Ditolak delegates recipient resolution to the server after commit
+ok 106 - Ditolak delegates recipient resolution to the server after commit
+  ---
+  duration_ms: 107.544984
+  type: 'test'
+  ...
+# Subtest: room/lab schedule change notifies the correct class; no-op and creation send nothing
+ok 107 - room/lab schedule change notifies the correct class; no-op and creation send nothing
+  ---
+  duration_ms: 75.671062
+  type: 'test'
+  ...
+# Subtest: denied notification permission returns nonfatal status and never obtains a token
+ok 108 - denied notification permission returns nonfatal status and never obtains a token
+  ---
+  duration_ms: 570.383688
+  type: 'test'
+  ...
+# Subtest: resume checks permissions without prompting; Android channel precedes granted token registration
+ok 109 - resume checks permissions without prompting; Android channel precedes granted token registration
+  ---
+  duration_ms: 102.697632
+  type: 'test'
+  ...
+# Subtest: web and Android Expo Go never invoke unsupported notification APIs; iOS provisional permission works
+ok 110 - web and Android Expo Go never invoke unsupported notification APIs; iOS provisional permission works
+  ---
+  duration_ms: 118.980286
+  type: 'test'
+  ...
+# Subtest: permission revocation after app restart deletes only this persisted device token; late registration cannot save
+ok 111 - permission revocation after app restart deletes only this persisted device token; late registration cannot save
+  ---
+  duration_ms: 8.731334
+  type: 'test'
+  ...
+# Subtest: class recipients exclude other classes, deduplicate members, skip missing tokens
+ok 112 - class recipients exclude other classes, deduplicate members, skip missing tokens
+  ---
+  duration_ms: 242.663972
+  type: 'test'
+  ...
+# Subtest: partial batch failure preserves accepted counts and continues remaining batches
+ok 113 - partial batch failure preserves accepted counts and continues remaining batches
+  ---
+  duration_ms: 78.281354
+  type: 'test'
+  ...
+# Subtest: one token lookup failure does not prevent sending to remaining users
+ok 114 - one token lookup failure does not prevent sending to remaining users
+  ---
+  duration_ms: 66.645941
+  type: 'test'
+  ...
+# Subtest: token cleanup uses a transaction and preserves a newer device token
+ok 115 - token cleanup uses a transaction and preserves a newer device token
+  ---
+  duration_ms: 73.640118
+  type: 'test'
+  ...
+# Subtest: callable rejects unauthorized callers and client-supplied recipients before reading tokens
+ok 116 - callable rejects unauthorized callers and client-supplied recipients before reading tokens
+  ---
+  duration_ms: 72.666985
+  type: 'test'
+  ...
+# Subtest: upstream errors never expose tokens in the callable result
+ok 117 - upstream errors never expose tokens in the callable result
+  ---
+  duration_ms: 30.828867
+  type: 'test'
+  ...
+# Subtest: recap separates on-time, late, permission and absent; approval overrides display without adding attendance
+ok 118 - recap separates on-time, late, permission and absent; approval overrides display without adding attendance
+  ---
+  duration_ms: 2.355356
+  type: 'test'
+  ...
+1..118
+# tests 118
+# suites 0
+# pass 118
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4933.128307

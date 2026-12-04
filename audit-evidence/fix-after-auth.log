@@ -1,0 +1,50 @@
+TAP version 13
+# Pembacaan profil sesi gagal { code: 'unavailable' }
+# Pembacaan profil sesi gagal { code: 'permission-denied' }
+# (node:45684) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid server profile enters the role; empty cache cannot remove an authenticated profile
+ok 1 - valid server profile enters the role; empty cache cannot remove an authenticated profile
+  ---
+  duration_ms: 170.586798
+  type: 'test'
+  ...
+# Subtest: temporary profile failure preserves Auth and identity, blocks routes with actionable retry, then recovers
+ok 2 - temporary profile failure preserves Auth and identity, blocks routes with actionable retry, then recovers
+  ---
+  duration_ms: 79.016374
+  type: 'test'
+  ...
+# Subtest: server confirmation timeout offers retry rather than accepting an absent cached profile
+ok 3 - server confirmation timeout offers retry rather than accepting an absent cached profile
+  ---
+  duration_ms: 39.552177
+  type: 'test'
+  ...
+# Subtest: authoritative missing profile and denied access are distinct from Auth logout
+ok 4 - authoritative missing profile and denied access are distinct from Auth logout
+  ---
+  duration_ms: 89.103136
+  type: 'test'
+  ...
+# Subtest: verification, unsupported role and profile UID mismatch never enter protected role
+ok 5 - verification, unsupported role and profile UID mismatch never enter protected role
+  ---
+  duration_ms: 87.416029
+  type: 'test'
+  ...
+# Subtest: stale success/error callbacks after account change or disposal cannot clear or restore another account
+ok 6 - stale success/error callbacks after account change or disposal cannot clear or restore another account
+  ---
+  duration_ms: 12.379663
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1034.295547

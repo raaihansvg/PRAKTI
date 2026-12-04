@@ -7,8 +7,9 @@ import { FirebaseError } from 'firebase/app';
 import { collection, onSnapshot, query, where, type Timestamp } from 'firebase/firestore';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import * as WebBrowser from 'expo-web-browser';
+import { Platform } from 'react-native';
 
-import { URL_KEMBALI_APLIKASI, type Denda, type Pembayaran } from '../features/pembayaran/kontrak';
+import { URL_KEMBALI_APLIKASI, normalisasiStatusDenda, type Denda, type Pembayaran } from '../features/pembayaran/kontrak';
 import { app, db } from './firebase';
 
 export interface HasilLangganan<T> {
@@ -28,7 +29,7 @@ export function subscribeDenda(
     q,
     { includeMetadataChanges: true },
     (snap) => {
-      const daftar = snap.docs.map((d) => ({ ...(d.data() as Omit<Denda, 'id'>), id: d.id }));
+      const daftar = snap.docs.map((d) => ({ ...(d.data() as Omit<Denda, 'id'>), status: normalisasiStatusDenda(d.data().status), id: d.id }));
       // Urutkan di klien agar tidak memerlukan indeks gabungan.
       daftar.sort((a, b) => b.tanggal.localeCompare(a.tanggal) || milidetik(b.createdAt) - milidetik(a.createdAt));
       onData({ daftar, dariCache: snap.metadata.fromCache });
@@ -63,7 +64,8 @@ export function subscribePembayaran(
 export async function bayarDenda(dendaId: string): Promise<'kembali' | 'ditutup'> {
   const call = httpsCallable<{ dendaId: string }, { orderId: string; redirectUrl: string }>(getFunctions(app), 'buatTransaksi');
   const { redirectUrl } = (await call({ dendaId })).data;
-  const hasil = await WebBrowser.openAuthSessionAsync(redirectUrl, URL_KEMBALI_APLIKASI);
+  const returnUrl = Platform.OS === 'web' ? `${window.location.origin}/pembayaran` : URL_KEMBALI_APLIKASI;
+  const hasil = await WebBrowser.openAuthSessionAsync(redirectUrl, returnUrl);
   return hasil.type === 'success' ? 'kembali' : 'ditutup';
 }
 

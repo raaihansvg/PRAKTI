@@ -7,7 +7,7 @@ before(async()=>{if(!address)return;admin=await f.start();await f.users(admin,{l
  for(const [id,uid] of [['a','lab'],['b','other']]) {
   await setDoc(doc(admin,`classes/${id}`),{aslabUid:uid,kode:id,namaLab:id,labId:'shared',participantCount:1});
   await setDoc(doc(admin,`participants/${id}~student`),{classId:id,uid:'student'});
-  await setDoc(doc(admin,`denda/${id}~s~student`),{classId:id,praktikanId:'student',nominal:10000,status:'belum_dibayar',tanggal:'2026-11-30'});
+  await setDoc(doc(admin,`denda/${id}~s~student`),{classId:id,praktikanId:'student',nominal:10000,status:'belum_bayar',tanggal:'2026-11-30'});
   await setDoc(doc(admin,`riwayatPindah/${id}`),{olehUid:uid,dariClassId:id,keClassId:id,waktu:Timestamp.now()});
  }
  lab=f.client('lab');other=f.client('other');staff=f.client('staff');});

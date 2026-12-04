@@ -1,0 +1,8 @@
+PASS web attendance recap and own history open live detail BottomSheets.
+(node:43124) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS web confirmed session closure; reopen action absent.
+PASS web short reason rejected; valid request and approval sync realtime without fabricating attendance.
+PASS web Aslab dashboard filters and cross-role route guard.
+PASS web 360px dashboard viewport checks (not native/full-screen coverage).
+PASS web three-role confirmed logout remains signed out after reload.

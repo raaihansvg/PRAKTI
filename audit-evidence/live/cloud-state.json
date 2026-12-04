@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T11:02:45.391Z",
+  "project": "prakti-f8142",
+  "billingEnabled": false,
+  "functionsDeployed": false,
+  "emailPasswordEnabled": true,
+  "authorizedDomains": [
+    "localhost",
+    "prakti-f8142.firebaseapp.com",
+    "prakti-f8142.web.app"
+  ],
+  "rulesMatchLocal": true,
+  "ruleset": "projects/prakti-f8142/rulesets/cb996fa2-0bbf-4747-b2ee-22771ac2de6d",
+  "indexes": [
+    {
+      "collection": "izin",
+      "state": "READY"
+    }
+  ],
+  "aslabAccountExists": true,
+  "aslabEmailVerified": false,
+  "aslabProfileExists": false,
+  "whitelistExactAddress": true,
+  "whitelistRole": "aslab"
+}

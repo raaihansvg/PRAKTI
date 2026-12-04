@@ -1,0 +1,3 @@
+
+# Preserve raw QA tool output, including trailing spaces and final blank lines.
+audit-evidence/**/*.log -whitespace

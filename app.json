@@ -11,7 +11,6 @@
     },
     "android": {
       "package": "com.prakti.app",
-      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -53,12 +52,6 @@
       "expo-sharing",
       "expo-web-browser"
     ],
-    "extra": {
-      "eas": {
-        "projectId": "85652659-0019-48aa-bd88-b1dedb34f7ba"
-      }
-    },
-    "owner": "ghatfan",
     "scheme": "prakti"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T11:06:22.649612+00:00",
+  "url": "http://localhost:8081",
+  "firebaseProject": "demo-prakti-integration",
+  "personalCloudProject": "prakti-f8142",
+  "browserContexts": [
+    "aslab",
+    "asprak",
+    "praktikan"
+  ],
+  "headedBrowserReady": true,
+  "gps": "synthetic Chromium geolocation",
+  "state": "prepared Lab, today schedule/session, no participants/assignments/attendance/invoices; Aslab edits 10000 -> 15000 before demo"
+}

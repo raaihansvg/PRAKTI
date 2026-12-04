@@ -14,6 +14,8 @@ const read = async (path: string) => (await db.doc(path).get()).data();
 
 /** Server key Midtrans Sandbox. Atur dengan: firebase functions:secrets:set MIDTRANS_SERVER_KEY */
 const MIDTRANS_SERVER_KEY = defineSecret('MIDTRANS_SERVER_KEY');
+// Since 2026-10-28 Midtrans uses a separate secret for notification signatures.
+const MIDTRANS_SIGNATURE_SECRET_KEY = defineSecret('MIDTRANS_SIGNATURE_SECRET_KEY');
 
 export const kirimNotifikasi = onCall(async (request) => {
   try {
@@ -43,13 +45,18 @@ export const buatTransaksi = onCall({ secrets: [MIDTRANS_SERVER_KEY] }, async (r
 });
 
 // ---------- SRS-028: HTTP notification Midtrans ----------
-export const midtransNotifikasi = onRequest({ secrets: [MIDTRANS_SERVER_KEY] }, async (req, res) => {
+export const midtransNotifikasi = onRequest({ secrets: [MIDTRANS_SERVER_KEY, MIDTRANS_SIGNATURE_SECRET_KEY] }, async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).send('Method not allowed');
     return;
   }
   try {
-    const hasil = await terimaNotifikasi(db, req.body, MIDTRANS_SERVER_KEY.value(), klienMidtrans(MIDTRANS_SERVER_KEY.value()));
+    const signatureSecret = MIDTRANS_SIGNATURE_SECRET_KEY.value();
+    if (!signatureSecret) {
+      res.status(503).send('Signature Secret Key Sandbox belum dikonfigurasi pada backend.');
+      return;
+    }
+    const hasil = await terimaNotifikasi(db, req.body, signatureSecret, klienMidtrans(MIDTRANS_SERVER_KEY.value()));
     if (hasil.kode !== 200) console.warn('Notifikasi Midtrans ditolak:', hasil.pesan);
     res.status(hasil.kode).send(hasil.pesan);
   } catch (error) {

@@ -425,7 +425,7 @@ test('push tokens are private to their student owner; assistants cannot get or l
 });
 test('denda & pembayaran: hanya dibaca pemilik, tidak bisa ditulis dari aplikasi (SRS-027/028)', options, async () => {
   const admin = client('owner');
-  const denda = { praktikanId: 'student', classId: 'kelas-bayar', sessionId: 's1', sesiNama: 'Basis Data', tanggal: '2026-11-20', menitTerlambat: 12, nominal: 10000, status: 'belum_dibayar' };
+  const denda = { praktikanId: 'student', classId: 'kelas-bayar', sessionId: 's1', sesiNama: 'Basis Data', tanggal: '2026-11-20', menitTerlambat: 12, nominal: 10000, status: 'belum_bayar' };
   const bayar = { orderId: 'PRK-T1', dendaId: 'd-student', praktikanId: 'student', nominal: 10000, status: 'pending' };
   await setDoc(doc(admin, 'denda/d-student'), denda);
   await setDoc(doc(admin, 'denda/d-other'), { ...denda, praktikanId: 'other' });

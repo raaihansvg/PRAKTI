@@ -3,7 +3,7 @@ import type { StatusTone } from '../../theme';
 import { LABEL_DENDA, LABEL_PEMBAYARAN, type StatusDenda, type StatusPembayaran } from './kontrak';
 
 const TONE_DENDA: Record<StatusDenda, StatusTone> = {
-  belum_dibayar: 'info',
+  belum_bayar: 'info',
   pending: 'warning',
   lunas: 'success',
   gagal: 'danger',

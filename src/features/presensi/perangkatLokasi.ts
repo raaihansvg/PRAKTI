@@ -43,7 +43,9 @@ export async function ambilPosisi(): Promise<HasilPosisi> {
 
   try {
     const lokasi = await denganBatasWaktu(
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }),
+      // Expo Web defaults maximumAge to Infinity. Always obtain a fresh fix for
+      // a radius recheck; the bounded last-known-position fallback remains below.
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High, ...{ maximumAge: 0 } }),
       BATAS_TUNGGU_MS,
     );
     return { ok: true, posisi: kePosisi(lokasi) };

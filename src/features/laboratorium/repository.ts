@@ -196,6 +196,7 @@ export async function simpanLabPraktikum(
       tx.update(classRef, payload);
       for (const sSnap of scheduleSnaps) {
         if (!sSnap.exists()) continue;
+        if (sSnap.data().labId === finalLabRef.id && sSnap.data().ruangan === data.lokasi) continue;
         tx.update(sSnap.ref, {
           labId: finalLabRef.id,
           ruangan: data.lokasi,
@@ -238,7 +239,7 @@ export async function hapusLabPraktikum(id: string): Promise<void> {
 
   // Hapus jadwal kosong dan penugasan pengampu lebih dulu hanya setelah validasi lulus,
   // supaya rules `classes` (scheduleCount == 0) tetap terpenuhi.
-  await runTransaction(db, async (tx) => {
+  const classDeleted = await runTransaction(db, async (tx) => {
     await assertAslab(tx, user.uid);
     const snap = await tx.get(classRef);
     if (!snap.exists()) throw new Error('Lab sudah dihapus. Muat ulang daftar.');
@@ -267,6 +268,7 @@ export async function hapusLabPraktikum(id: string): Promise<void> {
     const existingSchedules = scheduleSnaps.filter((s) => s.exists());
     if (existingSchedules.length === 0 && (classData.scheduleCount ?? 0) === 0) {
       tx.delete(classRef);
+      return true;
     } else {
       // Hapus jadwal satu per satu agar counter scheduleCount turun konsisten di Firestore Rules.
       const first = existingSchedules[0];
@@ -279,7 +281,10 @@ export async function hapusLabPraktikum(id: string): Promise<void> {
         });
       }
     }
+    return false;
   });
+
+  if (classDeleted) return;
 
   // Jika masih ada jadwal kosong tersisa, bersihkan lalu hapus kelas.
   const remainingSchedules = await getDocs(collection(db, CLASSES_COLLECTION, id, 'schedules'));

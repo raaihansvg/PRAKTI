@@ -1,0 +1,7 @@
+(node:43748) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS real Auth emulator login + production profile session restore (verified Aslab).
+PASS real authenticated HTTP callable lookup from production client service.
+PASS assignment -> schedule -> owner fine edit -> open -> production check-in; GPS synthetic.
+PASS AUTOMATIC Firestore -> Functions klasifikasiKehadiran -> one Rp15000 invoice visible to student; no manual handler call.
+LIMITS: Auth/Firestore/Functions emulators; real callable transport/event delivery; no native UI, physical GPS, Midtrans or push delivery. No pushTokens seeded.

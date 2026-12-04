@@ -1,0 +1,10 @@
+PASS production repository: Aslab creates Lab + physical room
+PASS production repository: Aslab assigns Asprak and enrolls student
+PASS production repository: assigned Asprak creates schedule/session and opens; student reads open status
+PASS production saveAttendance: synthetic in-radius GPS accepted; duplicate rejected; real server timestamp
+(node:35542) MetadataLookupWarning: received unexpected error = All promises were rejected code = ETIMEDOUT, ENOTFOUND
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS manually invoked production server handler: one visible late invoice Rp10000; retry creates no duplicate. Trigger delivery NOT tested.
+BUG CONFIRMED: editing owned Lab with an existing schedule returns permission-denied, even when only fine amount is changed.
+BUG CONFIRMED: deleting owned Lab with only empty schedule (no students or sessions) returns permission-denied.
+AUTH DIAGNOSTIC: missing whitelist permits own users/{uid} read but denies operational class query. Alone it does not explain logout with current Rules.

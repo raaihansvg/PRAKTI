@@ -1,0 +1,48 @@
+TAP version 13
+# [2026-12-02T15:26:06.562Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d4162 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:26:06.592Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d4163 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:26:06.628Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d4164 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:26:06.635Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d4165 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L296:26 for 'update' @ L296, false for 'update' @ L296
+# [2026-12-02T15:26:06.685Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d4167 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:26:06.739Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d416a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:26:06.771Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d416c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# [2026-12-02T15:26:06.802Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d416d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L283
+# [2026-12-02T15:26:06.813Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d416e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L283:24 for 'update' @ L283, false for 'update' @ L283
+# Subtest: owner changes fine after schedule exists; location synchronization is restricted; other accounts cannot edit
+ok 1 - owner changes fine after schedule exists; location synchronization is restricted; other accounts cannot edit
+  ---
+  duration_ms: 1094.666684
+  type: 'test'
+  ...
+# [2026-12-02T15:26:07.374Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d419f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L298:26 for 'delete' @ L298, false for 'delete' @ L298
+# [2026-12-02T15:26:07.381Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d41a0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L287:24 for 'delete' @ L287, false for 'delete' @ L287
+# [2026-12-02T15:26:07.645Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d41bd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L298:26 for 'delete' @ L298, false for 'delete' @ L298
+# [2026-12-02T15:26:07.660Z]  @firebase/firestore: Firestore (13.3.0): GrpcConnection RPC 'Write' stream 0x221d41be error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L287:24 for 'delete' @ L287, false for 'delete' @ L287
+# Subtest: owner can clean empty schedules, but participants and open/saved sessions still block Lab deletion
+ok 2 - owner can clean empty schedules, but participants and open/saved sessions still block Lab deletion
+  ---
+  duration_ms: 920.044706
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2300.764108

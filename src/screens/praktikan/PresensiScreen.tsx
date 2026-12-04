@@ -5,6 +5,7 @@ import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, View } from '
 import { AppHeader } from '../../components/AppHeader';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { ConfirmModal } from '../../components/ConfirmModal';
 import { EmptyState } from '../../components/EmptyState';
 import { InfoRow } from '../../components/InfoRow';
 import { OtpInput } from '../../components/OtpInput';
@@ -50,6 +51,7 @@ export function PresensiScreen({ navigation, route }: Props) {
   const [metode, setMetode] = useState<Metode>('qr');
   const [kode, setKode] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [kodeKonfirmasi, setKodeKonfirmasi] = useState<string | null>(null);
   const [tahap, setTahap] = useState<Tahap | null>(null);
   // Waktu hadir dari hasil penyimpanan, dipakai sampai snapshot presensi ikut diperbarui.
   const [waktuBaru, setWaktuBaru] = useState<string | null>(null);
@@ -120,7 +122,7 @@ export function PresensiScreen({ navigation, route }: Props) {
       setError('QR ini untuk sesi lain');
       return;
     }
-    void kirim(isi.kode);
+    if (!pending.current && kodeKonfirmasi === null) setKodeKonfirmasi(isi.kode);
   };
 
   const busy = tahap !== null;
@@ -187,15 +189,15 @@ export function PresensiScreen({ navigation, route }: Props) {
       </View>
       {metode === 'qr' ? (
         <>
-          <Text style={styles.hint}>Arahkan kamera ke QR di layar asisten.</Text>
+          <Text style={styles.hint}>Arahkan kamera ke QR di layar Asprak.</Text>
           <View style={styles.scanner}>
-            <QrScanner onScan={saatScan} paused={busy} />
+            <QrScanner onScan={saatScan} paused={busy || kodeKonfirmasi !== null} />
           </View>
           {busy ? <Text style={styles.hint}>{labelBusy}</Text> : null}
         </>
       ) : (
         <>
-          <Text style={styles.hint}>Masukkan kode {PANJANG_KODE} angka dari asisten.</Text>
+          <Text style={styles.hint}>Masukkan kode {PANJANG_KODE} angka dari Asprak.</Text>
           <View style={styles.otp}>
             <OtpInput
               value={kode}
@@ -211,7 +213,7 @@ export function PresensiScreen({ navigation, route }: Props) {
             label={busy ? labelBusy : 'Kirim Presensi'}
             icon="checkmark-circle-outline"
             disabled={busy || kode.length < PANJANG_KODE}
-            onPress={() => void kirim()}
+            onPress={() => setKodeKonfirmasi(kode)}
             style={styles.fullButton}
           />
         </>
@@ -230,7 +232,7 @@ export function PresensiScreen({ navigation, route }: Props) {
       return (
         <View style={styles.center}>
           <Ionicons name="checkmark-circle" size={64} color={colors.success} />
-          <Text style={styles.successTitle}>Presensi berhasil</Text>
+          <Text style={styles.successTitle}>Presensi sudah tercatat</Text>
           <Text style={styles.successText}>Tercatat pukul {formatJamDetik(keadaan.waktuHadir)}</Text>
           <Button label="Kembali" onPress={navigation.goBack} style={styles.fullButton} />
         </View>
@@ -267,6 +269,13 @@ export function PresensiScreen({ navigation, route }: Props) {
 
   return (
     <View style={styles.root}>
+      <ConfirmModal visible={kodeKonfirmasi !== null} title="Konfirmasi presensi"
+        message={`Catat kehadiran untuk ${sesi.praktikum} · ${sesi.kelas}? Lokasi dan status sesi akan diperiksa kembali sebelum disimpan.`}
+        confirmLabel="Ya, catat presensi" onCancel={() => setKodeKonfirmasi(null)} onConfirm={() => {
+          const disetujui = kodeKonfirmasi;
+          setKodeKonfirmasi(null);
+          if (disetujui !== null) void kirim(disetujui);
+        }} />
       <AppHeader subtitle="Presensi" onBack={navigation.goBack} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card>
