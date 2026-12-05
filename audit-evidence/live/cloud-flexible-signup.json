@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-05T11:17:04.801Z",
+  "project": "prakti-f8142",
+  "transport": "real Firebase Auth and Firestore client SDK (not emulator, not device UI)",
+  "results": [
+    {
+      "email": "qa-flex-a-1796469413389@example.test",
+      "uid": "6nvdplvA4PMJhiEf90mow0oyDvl2",
+      "registered": true,
+      "profileWrittenViaClientRules": true,
+      "relogin": true
+    },
+    {
+      "email": "qa-flex-b-1796469422089@example.test",
+      "uid": "9mqQsryM1needFBzFmbFzDj1Rtc2",
+      "registered": true,
+      "profileWrittenViaClientRules": true,
+      "relogin": true
+    }
+  ],
+  "disposableAccountsRemoved": true
+}

@@ -39,7 +39,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "node scripts/run-demo.cjs cloud --go",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
@@ -53,7 +53,8 @@
     "demo:reset": "node scripts/seed-live-demo.cjs reset --prepared",
     "demo:open": "node scripts/open-live-demo.cjs",
     "qa:web": "node scripts/qa-web.cjs",
-    "qa:followup": "node scripts/qa-followup-web.cjs"
+    "qa:followup": "node scripts/qa-followup-web.cjs",
+    "start:cloud": "node scripts/run-demo.cjs cloud --go"
   },
   "private": true
 }

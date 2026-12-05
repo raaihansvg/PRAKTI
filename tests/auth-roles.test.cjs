@@ -64,6 +64,22 @@ test('Praktikan registration stays immediate and failed profile creation cleans 
   await assert.rejects(denied.api.registerUser('staff@example.test', 'secret', 'Nama', 'praktikan', '001'));
   assert.deepEqual(denied.calls.at(-1), ['delete', 'stable-uid']);
 });
+
+test('different students register with their own emails and UIDs without a fixed-email allowlist', async () => {
+  for (const [email,uid] of [['alice.demo@gmail.com','alice-uid'],['budi.demo@university.edu','budi-uid']]) {
+    const {api,calls,user} = setup();
+    user.email=email;
+    user.uid=uid;
+    const profile=await api.registerUser(` ${email.toUpperCase()} `,'test-password','Nama','praktikan','20260001');
+    assert.deepEqual(calls[0],['create',email]);
+    assert.equal(profile.email,email);
+    assert.equal(profile.uid,uid);
+    const saved=calls.find(call=>call[0]==='save')[1];
+    assert.equal(saved.email,email);
+    assert.equal(saved.uid,uid);
+    assert.equal(saved.role,'praktikan');
+  }
+});
 test('migrated staff cannot log in until email ownership verified; student remains unaffected', async () => {
   const staff = setup({ verified: false });
   await assert.rejects(staff.api.loginUser('staff@example.test', 'secret'), e => e.code === 'app/email-verification-required');

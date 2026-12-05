@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-05T11:20:53.504608+00:00",
+  "project": "prakti-f8142",
+  "firebaseEmulatorsEnabled": false,
+  "expoMode": "Expo Go LAN",
+  "sdk": "58.0.0",
+  "androidManifestHTTP": 200,
+  "androidBundleHTTP": 200,
+  "bundleEnvironmentFlag": "EXPO_PUBLIC_USE_FIREBASE_EMULATORS=false (Expo virtual env)",
+  "physicalPhoneQA": false,
+  "checks": {
+    "unit": 119,
+    "typecheck": "pass",
+    "lint": "pass"
+  },
+  "note": "Cloud signup integration uses real Auth/Firestore SDK with two independent disposable accounts. Phone scan/login still requires device check."
+}
